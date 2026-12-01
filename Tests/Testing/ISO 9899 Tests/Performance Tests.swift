@@ -1,0 +1,83 @@
+import Testing
+
+@testable import ISO_9899
+
+extension `Performance Tests` {
+
+    @Suite
+    struct `ISO.9899.Math - Performance` {
+
+        @Test(.timed(threshold: .milliseconds(50)))
+        func `pow() with integer exponents - 100K iterations`() {
+            for _ in 0..<100_000 {
+                _ = ISO.`9899`.Math.pow(2.0, 3.0)
+            }
+        }
+
+        @Test(.timed(threshold: .milliseconds(50)))
+        func `pow() with fractional exponents - 100K iterations`() {
+            for _ in 0..<100_000 {
+                _ = ISO.`9899`.Math.pow(2.0, 1.0 / 2.4)
+            }
+        }
+
+        @Test(.timed(threshold: .milliseconds(50)))
+        func `sqrt() - 100K iterations`() {
+            for _ in 0..<100_000 {
+                _ = ISO.`9899`.Math.sqrt(16.0)
+            }
+        }
+
+        @Test(.timed(threshold: .milliseconds(100)))
+        func `sin() - 100K iterations`() {
+            let angle = Double.pi / 4
+            for _ in 0..<100_000 {
+                _ = ISO.`9899`.Math.sin(angle)
+            }
+        }
+
+        @Test(.timed(threshold: .milliseconds(100)))
+        func `cos() - 100K iterations`() {
+            let angle = Double.pi / 4
+            for _ in 0..<100_000 {
+                _ = ISO.`9899`.Math.cos(angle)
+            }
+        }
+
+        @Test(.timed(threshold: .milliseconds(100)))
+        func `tan() - 100K iterations`() {
+            let angle = Double.pi / 4
+            for _ in 0..<100_000 {
+                _ = ISO.`9899`.Math.tan(angle)
+            }
+        }
+
+        @Test(.timed(threshold: .milliseconds(100)))
+        func `atan2() - 100K iterations`() {
+            for _ in 0..<100_000 {
+                _ = ISO.`9899`.Math.atan2(1.0, 1.0)
+            }
+        }
+
+        @Test(.timed(threshold: .milliseconds(200)))
+        func `color space conversion simulation - 10K iterations`() {
+
+            (0..<10_000).forEach { i in
+                let h = Double(i % 360)
+                let c = 50.0
+                let radians = h * Double.pi / 180.0
+                _ = c * ISO.`9899`.Math.cos(radians)
+                _ = c * ISO.`9899`.Math.sin(radians)
+            }
+        }
+
+        @Test(.timed(threshold: .milliseconds(100)))
+        func `gamma correction simulation - 10K iterations`() {
+
+            (0..<10_000).forEach { i in
+                let c = Double(i % 256) / 255.0
+                _ = ISO.`9899`.Math.pow(c, 1.0 / 2.4)
+            }
+        }
+    }
+}
