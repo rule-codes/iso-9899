@@ -21,6 +21,11 @@ let package = Package(
             name: "ISO 9899",
             targets: ["ISO 9899"]
         ),
+
+        .library(
+            name: "ISO 9899 String",
+            targets: ["ISO 9899 String"]
+        ),
     ],
     dependencies: [
         .package(url: "https://github.com/rule-codes/iso", branch: "main"),
@@ -32,6 +37,7 @@ let package = Package(
             url: "https://github.com/rule-codes/ownership",
             branch: "main"
         ),
+        .package(url: "https://github.com/rule-codes/string", branch: "main"),
     ],
     targets: [
 
@@ -101,6 +107,24 @@ let package = Package(
             name: "ISO 9899",
             dependencies: [.target(name: "ISO 9899 Hosted")],
             path: "Sources/ISO 9899"
+        ),
+
+        .target(
+            name: "ISO 9899 String",
+            dependencies: [
+                .target(name: "ISO 9899"),
+                .product(name: "String", package: "string"),
+                .product(name: "String Standard Library Integration", package: "string"),
+            ]
+        ),
+
+        .testTarget(
+            name: "ISO 9899 String Tests",
+            dependencies: [
+                .target(name: "ISO 9899"),
+                .target(name: "ISO 9899 String"),
+                .product(name: "String", package: "string"),
+            ]
         ),
 
         .testTarget(
