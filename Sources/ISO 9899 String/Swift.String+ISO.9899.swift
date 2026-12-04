@@ -36,7 +36,6 @@ extension ISO.`9899`.String {
 
 extension Swift.String {
 
-    @_optimize(none)
     @inlinable
     public func withISO9899View<R: ~Copyable, E: Swift::Error>(
         _ body: (borrowing ISO.`9899`.String.Borrowed) throws(E) -> R
