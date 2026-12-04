@@ -13,11 +13,6 @@ let package = Package(
     products: [
 
         .library(
-            name: "ISO 9899 Core",
-            targets: ["ISO 9899 Core"]
-        ),
-
-        .library(
             name: "ISO 9899",
             targets: ["ISO 9899"]
         ),
@@ -38,6 +33,7 @@ let package = Package(
             branch: "main"
         ),
         .package(url: "https://github.com/rule-codes/string", branch: "main"),
+        .package(url: "https://github.com/rule-codes/cardinal", branch: "main"),
     ],
     targets: [
 
@@ -74,39 +70,19 @@ let package = Package(
         ),
 
         .target(
-            name: "ISO 9899 Core",
+            name: "ISO 9899",
             dependencies: [
                 .product(name: "ISO", package: "iso"),
                 .target(name: "ISO 9899 Math Shims"),
                 .target(name: "ISO 9899 Errno Shims"),
                 .target(name: "ISO 9899 String Shims"),
-                .product(name: "Error", package: "error"),
-                .product(name: "Ownership", package: "ownership"),
-            ],
-            path: "Sources/ISO 9899 Core",
-            swiftSettings: [
-                .enableExperimentalFeature("Lifetimes")
-            ]
-        ),
-
-        .target(
-            name: "ISO 9899 Hosted",
-            dependencies: [
-                .target(name: "ISO 9899 Core"),
                 .target(name: "ISO 9899 Ctype Shims"),
                 .target(name: "ISO 9899 Stdlib Shims"),
                 .target(name: "ISO 9899 Stdio Shims"),
-            ],
-            path: "Sources/ISO 9899 Hosted",
-            swiftSettings: [
-                .enableExperimentalFeature("Lifetimes")
+                .product(name: "Error", package: "error"),
+                .product(name: "Ownership", package: "ownership"),
+                .product(name: "Cardinal", package: "cardinal"),
             ]
-        ),
-
-        .target(
-            name: "ISO 9899",
-            dependencies: [.target(name: "ISO 9899 Hosted")],
-            path: "Sources/ISO 9899"
         ),
 
         .target(
