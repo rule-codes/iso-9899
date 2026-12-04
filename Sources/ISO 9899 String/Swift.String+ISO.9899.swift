@@ -30,7 +30,7 @@ extension ISO.`9899`.String {
             }
             unsafe buffer.update(from: base, count: src.count)
         }
-        unsafe self.init(allocated: buffer, count: contentLength)
+        unsafe self.init(allocated: buffer, count: Cardinal(UInt(contentLength)))
     }
 }
 
@@ -51,7 +51,7 @@ extension Swift.String {
             }
         }
         unsafe (buffer[count] = 0)
-        let view = unsafe ISO.`9899`.String.Borrowed(UnsafePointer(buffer), count: count)
+        let view = unsafe ISO.`9899`.String.Borrowed(UnsafePointer(buffer), count: Cardinal(UInt(count)))
         return try body(view)
     }
 }

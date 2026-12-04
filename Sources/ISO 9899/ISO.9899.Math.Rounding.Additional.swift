@@ -23,13 +23,13 @@ extension ISO.`9899`.Math {
     }
 
     @inline(always)
-    public static func lrint(_ x: Double) -> Int {
-        return Int(iso9899_lrint(x))
+    public static func lrint(_ x: Double) -> CLong {
+        return iso9899_lrint(x)
     }
 
     @inline(always)
-    public static func lrint(_ x: Float) -> Int {
-        return Int(iso9899_lrintf(x))
+    public static func lrint(_ x: Float) -> CLong {
+        return iso9899_lrintf(x)
     }
 
     @inline(always)
@@ -43,13 +43,13 @@ extension ISO.`9899`.Math {
     }
 
     @inline(always)
-    public static func lround(_ x: Double) -> Int {
-        return Int(iso9899_lround(x))
+    public static func lround(_ x: Double) -> CLong {
+        return iso9899_lround(x)
     }
 
     @inline(always)
-    public static func lround(_ x: Float) -> Int {
-        return Int(iso9899_lroundf(x))
+    public static func lround(_ x: Float) -> CLong {
+        return iso9899_lroundf(x)
     }
 
     @inline(always)

@@ -18,9 +18,8 @@ extension ISO.`9899`.Stdlib.Conversion {
     }
 
     @inline(always)
-    public static func toLong(_ string: UnsafePointer<CChar>) -> Int {
-
-        unsafe iso9899_atol(string)
+    public static func toLong(_ string: UnsafePointer<CChar>) -> CLong {
+        CLong(unsafe iso9899_atol(string))
     }
 
     @inline(always)

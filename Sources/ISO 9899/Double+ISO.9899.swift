@@ -216,7 +216,7 @@ extension Double.C {
     }
 
     @_transparent
-    public func roundedToInt() -> Int {
+    public func roundedToInt() -> CLong {
         ISO.`9899`.Math.lrint(self.value)
     }
 
@@ -226,7 +226,7 @@ extension Double.C {
     }
 
     @_transparent
-    public func roundToInt() -> Int {
+    public func roundToInt() -> CLong {
         ISO.`9899`.Math.lround(self.value)
     }
 

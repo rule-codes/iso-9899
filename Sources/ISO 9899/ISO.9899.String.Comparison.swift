@@ -19,9 +19,23 @@ extension ISO.`9899`.String.Comparison {
     public static func compare(
         _ lhs: UnsafePointer<ISO.`9899`.String.Char>,
         _ rhs: UnsafePointer<ISO.`9899`.String.Char>,
-        count: Int
+        count: Cardinal
+    ) -> ISO.`9899`.String.Order {
+        unsafe ISO.`9899`.String.Order(cResult: iso9899_strncmp(lhs, rhs, Int(bitPattern: count)))
+    }
+}
+
+extension ISO.`9899`.String.Comparison {
+
+    @available(*, deprecated, message: "rewrite: compare($0, $1, count: Cardinal(UInt($2)))")
+    @_disfavoredOverload
+    @inline(always)
+    public static func compare<Integer: BinaryInteger>(
+        _ lhs: UnsafePointer<ISO.`9899`.String.Char>,
+        _ rhs: UnsafePointer<ISO.`9899`.String.Char>,
+        count: Integer
     ) -> ISO.`9899`.String.Order {
         precondition(count >= 0, "count must be non-negative")
-        return unsafe ISO.`9899`.String.Order(cResult: iso9899_strncmp(lhs, rhs, count))
+        return unsafe compare(lhs, rhs, count: Cardinal(UInt(count)))
     }
 }

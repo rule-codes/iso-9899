@@ -6,15 +6,16 @@ extension ISO.`9899`.String {
 
     @safe public struct Borrowed: ~Copyable, ~Escapable {
 
-        public let pointer: UnsafePointer<Char>
+        @unsafe public let pointer: UnsafePointer<Char>
 
         public let count: Int
 
         @inlinable
         @_lifetime(borrow pointer)
-        public init(_ pointer: UnsafePointer<ISO.`9899`.String.Char>, count: Int) {
+        public init(_ pointer: UnsafePointer<ISO.`9899`.String.Char>, count: Cardinal) {
+            let count = Int(bitPattern: count)
             precondition(
-                unsafe (pointer[count] == ISO.`9899`.String.terminator),
+                unsafe (count >= 0 && pointer[count] == ISO.`9899`.String.terminator),
                 "ISO.9899.String.Borrowed: pointer[count] must be the null terminator"
             )
             unsafe (self.pointer = pointer)
@@ -82,5 +83,16 @@ extension ISO.`9899`.String.Borrowed {
             let span = unsafe Span(_unsafeStart: pointer, count: count)
             return unsafe _overrideLifetime(span, copying: self)
         }
+    }
+}
+
+extension ISO.`9899`.String.Borrowed {
+
+    @available(*, deprecated, message: "rewrite: Borrowed.init($0, count: Cardinal(UInt($1)))")
+    @_disfavoredOverload
+    @inlinable
+    @_lifetime(borrow pointer)
+    public init<Integer: BinaryInteger>(_ pointer: UnsafePointer<ISO.`9899`.String.Char>, count: Integer) {
+        unsafe self.init(pointer, count: Cardinal(UInt(count)))
     }
 }
