@@ -1,4 +1,4 @@
-#if !os(Windows)
+#if String && !os(Windows)
 
     public import ISO_9899
     import String

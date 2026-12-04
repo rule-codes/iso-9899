@@ -22,6 +22,9 @@ let package = Package(
             targets: ["ISO 9899 String"]
         ),
     ],
+    traits: [
+        .trait(name: "String", description: "String integration: the target ISO 9899 String")
+    ],
     dependencies: [
         .package(url: "https://github.com/rule-codes/iso", branch: "main"),
         .package(
