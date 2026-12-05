@@ -57,7 +57,7 @@
 
         @Test(arguments: `Bridge Tests`.`Swift.String ↔ Primitives.String round-trips`.fixtures)
         func `via withPrimitivesView`(fixture: Swift::String) {
-            let recovered = fixture.withPrimitivesView { view in
+            let recovered = fixture.borrow { view in
                 Swift::String(view)
             }
             #expect(recovered == fixture)

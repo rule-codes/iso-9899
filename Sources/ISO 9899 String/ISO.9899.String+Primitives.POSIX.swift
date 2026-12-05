@@ -7,13 +7,14 @@
 
         @inlinable
         public init(_ view: borrowing String::String.Borrowed) {
-            let length = unsafe String::String.length(of: view.pointer)
+            let count = unsafe String::String.count(of: view.pointer)
+            let length = Int(bitPattern: count)
             let buffer = UnsafeMutablePointer<ISO.`9899`.String.Char>.allocate(capacity: length + 1)
 
             let src = unsafe view.pointer
             unsafe buffer.update(from: src, count: length + 1)
 
-            unsafe self.init(allocated: buffer, count: Cardinal(UInt(length)))
+            unsafe self.init(allocated: buffer, count: count)
         }
     }
 
@@ -29,7 +30,7 @@
             let src = unsafe view.pointer
             unsafe buffer.update(from: src, count: length + 1)
 
-            unsafe self.init(adopting: buffer, count: length)
+            unsafe self.init(adopting: buffer, count: Cardinal(UInt(length)))
         }
     }
 
