@@ -1,6 +1,6 @@
 # iso-9899
 
-Use this package when you need the C standard library from Swift without Foundation: the math functions, errno, the string and memory functions, and in the hosted library character classes, number parsing and allocation. Start from `` ISO.`9899`.Math `` for math, or from the `c` view on a `Double` or `Float` for the same functions as members. Use `` ISO.`9899`.Errno `` to read and throw errno, and `` ISO.`9899`.String `` to own a null-terminated byte string. For POSIX interfaces beyond the C standard, use swift-iso-9945.
+Use this package when you need the C standard library from Swift without Foundation: the math functions, errno, the string and memory functions, and in the hosted library character classes, number parsing and allocation. Start from `` ISO.`9899`.Math `` for math, or from the `c` view on a `Double` or `Float` for the same functions as members. Use `` ISO.`9899`.Errno `` to read and throw errno, and `` ISO.`9899`.String `` to own a null-terminated byte string. For POSIX interfaces beyond the C standard, use iso-9945.
 
 ## Laws
 
