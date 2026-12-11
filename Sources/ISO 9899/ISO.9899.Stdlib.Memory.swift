@@ -2,7 +2,7 @@ public import ISO_9899_Stdlib_Shims
 
 extension ISO.`9899`.Stdlib {
 
-    @frozen public enum Memory {}
+    public enum Memory {}
 }
 
 extension ISO.`9899`.Stdlib.Memory {

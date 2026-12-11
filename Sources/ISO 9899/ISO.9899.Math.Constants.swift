@@ -1,6 +1,6 @@
 extension ISO.`9899`.Math {
 
-    @frozen public enum Constants {}
+    public enum Constants {}
 }
 
 extension ISO.`9899`.Math.Constants {

@@ -2,7 +2,7 @@ public import ISO_9899_String_Shims
 
 extension ISO.`9899`.String {
 
-    @frozen public enum Search {}
+    public enum Search {}
 }
 
 extension ISO.`9899`.String.Search {

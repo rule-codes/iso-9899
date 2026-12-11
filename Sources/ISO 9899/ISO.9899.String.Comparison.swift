@@ -2,7 +2,7 @@ public import ISO_9899_String_Shims
 
 extension ISO.`9899`.String {
 
-    @frozen public enum Comparison {}
+    public enum Comparison {}
 }
 
 extension ISO.`9899`.String.Comparison {

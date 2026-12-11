@@ -2,7 +2,7 @@ public import ISO_9899_String_Shims
 
 extension ISO.`9899`.String {
 
-    @frozen public enum Copy {}
+    public enum Copy {}
 }
 
 extension ISO.`9899`.String.Copy {

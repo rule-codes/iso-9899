@@ -2,7 +2,7 @@ internal import ISO_9899_Stdio_Shims
 
 extension ISO.`9899` {
 
-    @frozen public enum Stdio {}
+    public enum Stdio {}
 }
 
 extension ISO.`9899`.Stdio {

@@ -1,6 +1,6 @@
 extension ISO.`9899`.Errno {
 
-    @frozen public enum Require {}
+    public enum Require {}
 }
 
 extension ISO.`9899`.Errno.Require {

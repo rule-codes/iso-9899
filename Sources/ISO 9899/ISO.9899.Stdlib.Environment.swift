@@ -2,7 +2,7 @@ public import ISO_9899_Stdlib_Shims
 
 extension ISO.`9899`.Stdlib {
 
-    @frozen public enum Environment {}
+    public enum Environment {}
 }
 
 extension ISO.`9899`.Stdlib.Environment {

@@ -2,7 +2,7 @@ public import ISO_9899_Errno_Shims
 
 extension ISO.`9899` {
 
-    @frozen public enum Errno {}
+    public enum Errno {}
 }
 
 extension ISO.`9899`.Errno {
