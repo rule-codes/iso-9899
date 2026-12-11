@@ -85,6 +85,7 @@ let package = Package(
                 .product(name: "Error", package: "error"),
                 .product(name: "Ownership", package: "ownership"),
                 .product(name: "Cardinal", package: "cardinal"),
+                .product(name: "String", package: "string"),
             ]
         ),
 
@@ -109,7 +110,8 @@ let package = Package(
         .testTarget(
             name: "ISO 9899 Tests",
             dependencies: [
-                .target(name: "ISO 9899")
+                .target(name: "ISO 9899"),
+                .product(name: "String", package: "string"),
             ]
         ),
     ],

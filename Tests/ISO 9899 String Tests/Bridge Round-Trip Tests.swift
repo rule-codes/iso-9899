@@ -130,8 +130,8 @@
             @Test(arguments: `Bridge Tests`.`Cross-L1 conversions (POSIX)`.fixtures)
             func `Primitives → ISO.9899 → Primitives`(fixture: Swift::String) {
                 let primitives = String::String(fixture)
-                let iso = ISO.`9899`.String(primitives.view)
-                let recovered = String::String(iso.view)
+                let iso = ISO.`9899`.String(copying: primitives.view)
+                let recovered = String::String(copying: iso.view)
 
                 let recoveredSwift = Swift::String(recovered)
                 #expect(recoveredSwift == fixture)
@@ -140,8 +140,8 @@
             @Test(arguments: `Bridge Tests`.`Cross-L1 conversions (POSIX)`.fixtures)
             func `ISO.9899 → Primitives → ISO.9899`(fixture: Swift::String) {
                 let iso = ISO.`9899`.String(fixture)
-                let primitives = String::String(iso.view)
-                let recovered = ISO.`9899`.String(primitives.view)
+                let primitives = String::String(copying: iso.view)
+                let recovered = ISO.`9899`.String(copying: primitives.view)
                 let recoveredSwift = Swift::String(recovered)
                 #expect(recoveredSwift == fixture)
             }

@@ -2,7 +2,7 @@ internal import ISO_9899_Errno_Shims
 
 extension ISO.`9899`.Errno {
 
-    public struct Code: RawRepresentable, Equatable, Hashable, Sendable, Swift::Error {
+    @frozen public struct Code: RawRepresentable, Equatable, Hashable, Sendable, Swift::Error {
         public let rawValue: Int32
 
         @inline(always)

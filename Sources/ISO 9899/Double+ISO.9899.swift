@@ -8,7 +8,7 @@ extension Double {
         C.self
     }
 
-    public struct C {
+    @frozen public struct C {
 
         public let value: Double
     }
@@ -249,6 +249,8 @@ extension Double.C {
     }
 
     @_transparent
+    // swift-linter:disable:next unsafe pointer in public signature
+    // REASON: the pointer is the C function's own argument or result; this target binds ISO C, and the layers above give the safe forms.
     public func remquo(_ y: Double, _ quo: UnsafeMutablePointer<Int32>) -> Double {
         unsafe ISO.`9899`.Math.remquo(self.value, y, quo)
     }

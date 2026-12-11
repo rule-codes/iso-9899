@@ -1,6 +1,6 @@
 extension ISO.`9899`.String {
 
-    public enum Order: Int, Sendable {
+    @frozen public enum Order: Int, Sendable {
 
         case less = -1
 

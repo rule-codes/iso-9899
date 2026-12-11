@@ -2,12 +2,14 @@ public import ISO_9899_String_Shims
 
 extension ISO.`9899`.String {
 
-    public enum Memory {}
+    @frozen public enum Memory {}
 }
 
 extension ISO.`9899`.String.Memory {
 
     @inline(always)
+    // swift-linter:disable:next unsafe pointer in public signature
+    // REASON: the pointer is the C function's own argument or result; this target binds ISO C, and the layers above give the safe forms.
     public static func copy(
         to destination: UnsafeMutableRawPointer,
         from source: UnsafeRawPointer,
@@ -17,6 +19,8 @@ extension ISO.`9899`.String.Memory {
     }
 
     @inline(always)
+    // swift-linter:disable:next unsafe pointer in public signature
+    // REASON: the pointer is the C function's own argument or result; this target binds ISO C, and the layers above give the safe forms.
     public static func move(
         to destination: UnsafeMutableRawPointer,
         from source: UnsafeRawPointer,
@@ -29,6 +33,8 @@ extension ISO.`9899`.String.Memory {
 extension ISO.`9899`.String.Memory {
 
     @inline(always)
+    // swift-linter:disable:next unsafe pointer in public signature
+    // REASON: the pointer is the C function's own argument or result; this target binds ISO C, and the layers above give the safe forms.
     public static func compare(
         _ lhs: UnsafeRawPointer,
         _ rhs: UnsafeRawPointer,
@@ -41,6 +47,8 @@ extension ISO.`9899`.String.Memory {
 extension ISO.`9899`.String.Memory {
 
     @inline(always)
+    // swift-linter:disable:next unsafe pointer in public signature
+    // REASON: the pointer is the C function's own argument or result; this target binds ISO C, and the layers above give the safe forms.
     public static func find(
         in buffer: UnsafeRawPointer,
         byte: UInt8,
@@ -50,6 +58,8 @@ extension ISO.`9899`.String.Memory {
     }
 
     @inline(always)
+    // swift-linter:disable:next unsafe pointer in public signature
+    // REASON: the pointer is the C function's own argument or result; this target binds ISO C, and the layers above give the safe forms.
     public static func find(
         in buffer: UnsafeMutableRawPointer,
         byte: UInt8,
@@ -62,6 +72,8 @@ extension ISO.`9899`.String.Memory {
 extension ISO.`9899`.String.Memory {
 
     @inline(always)
+    // swift-linter:disable:next unsafe pointer in public signature
+    // REASON: the pointer is the C function's own argument or result; this target binds ISO C, and the layers above give the safe forms.
     public static func fill(
         _ destination: UnsafeMutableRawPointer,
         with byte: UInt8,

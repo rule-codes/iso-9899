@@ -2,12 +2,14 @@ internal import ISO_9899_Stdio_Shims
 
 extension ISO.`9899` {
 
-    public enum Stdio {}
+    @frozen public enum Stdio {}
 }
 
 extension ISO.`9899`.Stdio {
 
     @discardableResult
+    // swift-linter:disable:next unsafe pointer in public signature
+    // REASON: the pointer is the C function's own argument or result; this target binds ISO C, and the layers above give the safe forms.
     public static func put(
         _ string: UnsafePointer<CChar>,
         to stream: Stream

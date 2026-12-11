@@ -2,7 +2,7 @@ public import ISO_9899_Math_Shims
 
 extension ISO.`9899`.Math {
 
-    public enum FloatingPointClass: Int32 {
+    @frozen public enum FloatingPointClass: Int32 {
 
         case normal = 0
 

@@ -13,11 +13,15 @@ extension ISO.`9899`.Math {
     }
 
     @inline(always)
+    // swift-linter:disable:next unsafe pointer in public signature
+    // REASON: the pointer is the C function's own argument or result; this target binds ISO C, and the layers above give the safe forms.
     public static func nan(_ tag: UnsafePointer<CChar>) -> Double {
         return unsafe iso9899_nan(tag)
     }
 
     @inline(always)
+    // swift-linter:disable:next unsafe pointer in public signature
+    // REASON: the pointer is the C function's own argument or result; this target binds ISO C, and the layers above give the safe forms.
     public static func nanf(_ tag: UnsafePointer<CChar>) -> Float {
         return unsafe iso9899_nanf(tag)
     }

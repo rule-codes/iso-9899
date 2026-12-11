@@ -2,7 +2,7 @@ public import ISO_9899_Stdlib_Shims
 
 extension ISO.`9899`.Stdlib {
 
-    public enum Random {}
+    @frozen public enum Random {}
 }
 
 extension ISO.`9899`.Stdlib.Random {

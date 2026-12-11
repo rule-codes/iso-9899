@@ -1,4 +1,4 @@
 extension ISO.`9899` {
 
-    public enum Math {}
+    @frozen public enum Math {}
 }

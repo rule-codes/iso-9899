@@ -2,7 +2,7 @@ public import ISO_9899_Ctype_Shims
 
 extension ISO.`9899` {
 
-    public enum Ctype {}
+    @frozen public enum Ctype {}
 }
 
 extension ISO.`9899`.Ctype {

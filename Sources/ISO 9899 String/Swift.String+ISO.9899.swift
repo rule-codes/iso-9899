@@ -1,14 +1,19 @@
 #if String
     public import ISO_9899
 
-    extension Swift.String {
+    #if os(Windows)
+        extension Swift.String {
 
-        @inlinable
-        public init(_ view: borrowing ISO.`9899`.String.Borrowed) {
-            self = unsafe Swift::String(
-                cString: UnsafeRawPointer(view.pointer).assumingMemoryBound(to: CChar.self)
-            )
+            @inlinable
+            public init(_ view: borrowing ISO.`9899`.String.Borrowed) {
+                self = unsafe Swift::String(
+                    cString: UnsafeRawPointer(view.pointer).assumingMemoryBound(to: CChar.self)
+                )
+            }
         }
+    #endif
+
+    extension Swift.String {
 
         @inlinable
         public init(_ owned: consuming ISO.`9899`.String) {
@@ -50,7 +55,7 @@
                     unsafe buffer.update(from: base, count: src.count)
                 }
             }
-            unsafe (buffer[count] = 0)
+            unsafe buffer[count] = 0
             let view = unsafe ISO.`9899`.String.Borrowed(UnsafePointer(buffer), count: Cardinal(UInt(count)))
             return try body(view)
         }

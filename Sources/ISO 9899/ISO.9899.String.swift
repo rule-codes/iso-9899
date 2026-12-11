@@ -1,5 +1,9 @@
 public import ISO_9899_String_Shims
 
+#if !os(Windows)
+    public import String
+#endif
+
 extension ISO.`9899` {
 
     @frozen @safe public struct String: ~Copyable {
@@ -19,6 +23,8 @@ extension ISO.`9899` {
 extension ISO.`9899`.String {
 
     @inlinable
+    // swift-linter:disable:next unsafe pointer in public signature
+    // REASON: the pointer is the C function's own argument or result; this target binds ISO C, and the layers above give the safe forms.
     public init(allocated pointer: UnsafeMutablePointer<ISO.`9899`.String.Char>, count: Cardinal) {
         let count = Int(bitPattern: count)
         precondition(
@@ -29,7 +35,7 @@ extension ISO.`9899`.String {
             unsafe (pointer[count] == ISO.`9899`.String.terminator),
             "ISO.9899.String: adopted buffer must be null-terminated"
         )
-        unsafe (self.pointer = pointer)
+        unsafe self.pointer = pointer
         self.count = count
     }
 
@@ -42,6 +48,8 @@ extension ISO.`9899`.String {
     }
 
     @inlinable
+    // swift-linter:disable:next unsafe pointer in public signature
+    // REASON: the pointer is the C function's own argument or result; this target binds ISO C, and the layers above give the safe forms.
     public init(copying pointer: UnsafePointer<ISO.`9899`.String.Char>) {
         let length = unsafe ISO.`9899`.String.Length.strlen(pointer)
         let buffer = UnsafeMutablePointer<ISO.`9899`.String.Char>.allocate(capacity: Int(bitPattern: length + .one))
@@ -53,6 +61,8 @@ extension ISO.`9899`.String {
 extension ISO.`9899`.String {
 
     @inlinable
+    // swift-linter:disable:next unsafe pointer in public signature
+    // REASON: the pointer is the C function's own argument or result; this target binds ISO C, and the layers above give the safe forms.
     public borrowing func withUnsafePointer<R: ~Copyable, E: Swift::Error>(
         _ body: (UnsafePointer<ISO.`9899`.String.Char>) throws(E) -> R
     ) throws(E) -> R {
@@ -60,6 +70,8 @@ extension ISO.`9899`.String {
     }
 
     @inlinable
+    // swift-linter:disable:next unsafe pointer in public signature
+    // REASON: the pointer is the C function's own argument or result; this target binds ISO C, and the layers above give the safe forms.
     public mutating func withUnsafeMutablePointer<R: ~Copyable, E: Swift::Error>(
         _ body: (UnsafeMutablePointer<ISO.`9899`.String.Char>) throws(E) -> R
     ) throws(E) -> R {
@@ -86,6 +98,8 @@ extension ISO.`9899`.String {
 extension ISO.`9899`.String {
 
     @inlinable
+    // swift-linter:disable:next unsafe pointer in public signature
+    // REASON: the pointer is the C function's own argument or result; this target binds ISO C, and the layers above give the safe forms.
     public consuming func take() -> (
         pointer: UnsafeMutablePointer<ISO.`9899`.String.Char>, count: Int
     ) {
