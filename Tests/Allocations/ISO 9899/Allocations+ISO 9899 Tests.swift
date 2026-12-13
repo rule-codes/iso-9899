@@ -48,7 +48,9 @@
             var value: Int32 = 3
             withUnsafeMutablePointer(to: &value) { pointer in
                 Self.record("ISO.`9899`.Errno.Require.pointer(_:)", expected: 0) {
-                    Benchmark.consume((try? ISO.`9899`.Errno.Require.pointer { pointer })?.pointee)
+                    do throws(ISO.`9899`.Errno.Require.Error) {
+                        Benchmark.consume(try ISO.`9899`.Errno.Require.pointer { pointer }.pointee)
+                    } catch {}
                 }
             }
         }
@@ -59,7 +61,9 @@
             withUnsafeMutablePointer(to: &value) { pointer in
                 let raw = UnsafeMutableRawPointer(pointer)
                 Self.record("ISO.`9899`.Errno.Require.rawPointer(_:)", expected: 0) {
-                    Benchmark.consume((try? ISO.`9899`.Errno.Require.rawPointer { raw }) != nil)
+                    do throws(ISO.`9899`.Errno.Require.Error) {
+                        Benchmark.consume(try ISO.`9899`.Errno.Require.rawPointer { raw })
+                    } catch {}
                 }
             }
         }
@@ -158,7 +162,9 @@
         func `Stdlib Memory allocate`() {
             let count = Cardinal(16)
             Self.record("ISO.`9899`.Stdlib.Memory.allocate(count:)", expected: 1) {
-                ISO.`9899`.Stdlib.Memory.deallocate(try? ISO.`9899`.Stdlib.Memory.allocate(count: count))
+                do throws(ISO.`9899`.Errno.Require.Error) {
+                    ISO.`9899`.Stdlib.Memory.deallocate(try ISO.`9899`.Stdlib.Memory.allocate(count: count))
+                } catch {}
             }
         }
 
@@ -168,7 +174,9 @@
             let count = Cardinal(4)
             let size = Cardinal(4)
             Self.record("ISO.`9899`.Stdlib.Memory.allocateZeroed(count:size:)", expected: 1) {
-                ISO.`9899`.Stdlib.Memory.deallocate(try? ISO.`9899`.Stdlib.Memory.allocateZeroed(count: count, size: size))
+                do throws(ISO.`9899`.Errno.Require.Error) {
+                    ISO.`9899`.Stdlib.Memory.deallocate(try ISO.`9899`.Stdlib.Memory.allocateZeroed(count: count, size: size))
+                } catch {}
             }
         }
 
@@ -178,7 +186,9 @@
             let alignment = Cardinal(16)
             let size = Cardinal(32)
             Self.record("ISO.`9899`.Stdlib.Memory.allocateAligned(alignment:size:)", expected: 1) {
-                ISO.`9899`.Stdlib.Memory.deallocate(try? ISO.`9899`.Stdlib.Memory.allocateAligned(alignment: alignment, size: size))
+                do throws(ISO.`9899`.Errno.Require.Error) {
+                    ISO.`9899`.Stdlib.Memory.deallocate(try ISO.`9899`.Stdlib.Memory.allocateAligned(alignment: alignment, size: size))
+                } catch {}
             }
         }
 
@@ -187,7 +197,9 @@
         func `Stdlib Memory reallocate`() {
             let count = Cardinal(16)
             Self.record("ISO.`9899`.Stdlib.Memory.reallocate(_:count:)", expected: 1) {
-                ISO.`9899`.Stdlib.Memory.deallocate(try? ISO.`9899`.Stdlib.Memory.reallocate(nil, count: count))
+                do throws(ISO.`9899`.Errno.Require.Error) {
+                    ISO.`9899`.Stdlib.Memory.deallocate(try ISO.`9899`.Stdlib.Memory.reallocate(nil, count: count))
+                } catch {}
             }
         }
 

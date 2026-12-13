@@ -24,9 +24,3 @@ extension ISO.`9899`.Errno.Code {
         self.init(rawValue: posix)
     }
 }
-
-extension ISO.`9899`.Errno {
-
-    @available(*, deprecated, renamed: "Error.Code")
-    public typealias PlatformCode = Error::Error.Code
-}

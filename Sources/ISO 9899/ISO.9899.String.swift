@@ -108,13 +108,3 @@ extension ISO.`9899`.String {
         return unsafe result
     }
 }
-
-extension ISO.`9899`.String {
-
-    @available(*, deprecated, message: "rewrite: String.init(allocated: $0, count: Cardinal(UInt($1)))")
-    @_disfavoredOverload
-    @inlinable
-    public init<Integer: BinaryInteger>(allocated pointer: UnsafeMutablePointer<ISO.`9899`.String.Char>, count: Integer) {
-        unsafe self.init(allocated: pointer, count: Cardinal(UInt(count)))
-    }
-}

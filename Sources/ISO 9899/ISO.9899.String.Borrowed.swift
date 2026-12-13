@@ -96,17 +96,6 @@ extension ISO.`9899`.String: Ownership.Borrow.`Protocol` {}
         }
     }
 
-    extension ISO.`9899`.String.Borrowed {
-
-        @available(*, deprecated, message: "rewrite: Borrowed.init($0, count: Cardinal(UInt($1)))")
-        @_disfavoredOverload
-        @inlinable
-        @_lifetime(borrow pointer)
-        public init<Integer: BinaryInteger>(_ pointer: UnsafePointer<ISO.`9899`.String.Char>, count: Integer) {
-            unsafe self.init(pointer, count: Cardinal(UInt(count)))
-        }
-    }
-
 #else
 
     public import String
