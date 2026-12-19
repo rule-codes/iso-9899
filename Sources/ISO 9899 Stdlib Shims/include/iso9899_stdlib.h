@@ -53,6 +53,8 @@ static inline void *iso9899_realloc(void *ptr, size_t size) {
     return realloc(ptr, size);
 }
 
+static inline int iso9899_atexit(void (*func)(void)) { return atexit(func); }
+
 static inline char *iso9899_getenv(const char *name) { return getenv(name); }
 
 static inline int iso9899_abs(int j) { return abs(j); }
