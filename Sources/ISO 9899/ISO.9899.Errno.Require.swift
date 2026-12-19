@@ -6,9 +6,7 @@ extension ISO.`9899`.Errno {
 extension ISO.`9899`.Errno.Require {
 
     @inline(always)
-    // swift-linter:disable:next unsafe pointer in public signature
-    // REASON: the pointer is the C function's own argument or result; this target binds ISO C, and the layers above give the safe forms.
-    public static func pointer<T>(
+    @unsafe public static func pointer<T>(
         _ operation: () -> UnsafeMutablePointer<T>?
     ) throws(ISO.`9899`.Errno.Require.Error) -> UnsafeMutablePointer<T> {
         ISO.`9899`.Errno.clear()
@@ -19,9 +17,7 @@ extension ISO.`9899`.Errno.Require {
     }
 
     @inline(always)
-    // swift-linter:disable:next unsafe pointer in public signature
-    // REASON: the pointer is the C function's own argument or result; this target binds ISO C, and the layers above give the safe forms.
-    public static func rawPointer(
+    @unsafe public static func rawPointer(
         _ operation: () -> UnsafeMutableRawPointer?
     ) throws(ISO.`9899`.Errno.Require.Error) -> UnsafeMutableRawPointer {
         ISO.`9899`.Errno.clear()

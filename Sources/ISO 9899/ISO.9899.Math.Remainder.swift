@@ -23,9 +23,7 @@ extension ISO.`9899`.Math {
     }
 
     @inline(always)
-    // swift-linter:disable:next unsafe pointer in public signature
-    // REASON: the pointer is the C function's own argument or result; this target binds ISO C, and the layers above give the safe forms.
-    public static func remquo(
+    @unsafe public static func remquo(
         _ x: Double,
         _ y: Double,
         _ quo: UnsafeMutablePointer<Int32>
@@ -34,9 +32,7 @@ extension ISO.`9899`.Math {
     }
 
     @inline(always)
-    // swift-linter:disable:next unsafe pointer in public signature
-    // REASON: the pointer is the C function's own argument or result; this target binds ISO C, and the layers above give the safe forms.
-    public static func remquo(_ x: Float, _ y: Float, _ quo: UnsafeMutablePointer<Int32>) -> Float {
+    @unsafe public static func remquo(_ x: Float, _ y: Float, _ quo: UnsafeMutablePointer<Int32>) -> Float {
         return unsafe iso9899_remquof(x, y, quo)
     }
 }

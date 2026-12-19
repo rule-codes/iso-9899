@@ -249,9 +249,7 @@ extension Float.C {
     }
 
     @_transparent
-    // swift-linter:disable:next unsafe pointer in public signature
-    // REASON: the pointer is the C function's own argument or result; this target binds ISO C, and the layers above give the safe forms.
-    public func remquo(_ y: Float, _ quo: UnsafeMutablePointer<Int32>) -> Float {
+    @unsafe public func remquo(_ y: Float, _ quo: UnsafeMutablePointer<Int32>) -> Float {
         unsafe ISO.`9899`.Math.remquo(self.value, y, quo)
     }
 }

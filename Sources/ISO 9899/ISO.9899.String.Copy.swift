@@ -9,9 +9,7 @@ extension ISO.`9899`.String.Copy {
 
     @inline(always)
     @discardableResult
-    // swift-linter:disable:next unsafe pointer in public signature
-    // REASON: the pointer is the C function's own argument or result; this target binds ISO C, and the layers above give the safe forms.
-    public static func copy(
+    @unsafe public static func copy(
         to destination: UnsafeMutablePointer<ISO.`9899`.String.Char>,
         from source: UnsafePointer<ISO.`9899`.String.Char>
     ) -> UnsafeMutablePointer<ISO.`9899`.String.Char> {
@@ -20,9 +18,7 @@ extension ISO.`9899`.String.Copy {
 
     @inline(always)
     @discardableResult
-    // swift-linter:disable:next unsafe pointer in public signature
-    // REASON: the pointer is the C function's own argument or result; this target binds ISO C, and the layers above give the safe forms.
-    public static func copy(
+    @unsafe public static func copy(
         to destination: UnsafeMutablePointer<ISO.`9899`.String.Char>,
         from source: UnsafePointer<ISO.`9899`.String.Char>,
         count: Cardinal

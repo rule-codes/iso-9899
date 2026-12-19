@@ -8,17 +8,13 @@ extension ISO.`9899`.String: Ownership.Borrow.`Protocol` {}
 
         @safe @frozen public struct Borrowed: ~Copyable, ~Escapable {
 
-            // swift-linter:disable:next unsafe pointer in public signature
-            // REASON: a borrowed C string is a terminated pointer that a C call takes; span gives the safe form.
             @unsafe public let pointer: UnsafePointer<Char>
 
             public let count: Int
 
             @inlinable
             @_lifetime(borrow pointer)
-            // swift-linter:disable:next unsafe pointer in public signature
-            // REASON: a borrowed C string is a terminated pointer that a C call takes; span gives the safe form.
-            public init(_ pointer: UnsafePointer<ISO.`9899`.String.Char>, count: Cardinal) {
+            @unsafe public init(_ pointer: UnsafePointer<ISO.`9899`.String.Char>, count: Cardinal) {
                 let count = Int(bitPattern: count)
                 precondition(
                     unsafe (count >= 0 && pointer[count] == ISO.`9899`.String.terminator),
@@ -34,9 +30,7 @@ extension ISO.`9899`.String: Ownership.Borrow.`Protocol` {}
 
         @inlinable
         @_lifetime(borrow pointer)
-        // swift-linter:disable:next unsafe pointer in public signature
-        // REASON: a borrowed C string is a terminated pointer that a C call takes; span gives the safe form.
-        public init(_ pointer: UnsafePointer<ISO.`9899`.String.Char>) {
+        @unsafe public init(_ pointer: UnsafePointer<ISO.`9899`.String.Char>) {
             #if DEBUG
                 unsafe Self.debugValidateTermination(pointer)
             #endif
@@ -74,9 +68,7 @@ extension ISO.`9899`.String: Ownership.Borrow.`Protocol` {}
     extension ISO.`9899`.String.Borrowed {
 
         @inlinable
-        // swift-linter:disable:next unsafe pointer in public signature
-        // REASON: a borrowed C string is a terminated pointer that a C call takes; span gives the safe form.
-        public borrowing func withUnsafePointer<R: ~Copyable, E: Swift::Error>(
+        @unsafe public borrowing func withUnsafePointer<R: ~Copyable, E: Swift::Error>(
             _ body: (UnsafePointer<ISO.`9899`.String.Char>) throws(E) -> R
         ) throws(E) -> R {
             try unsafe body(pointer)

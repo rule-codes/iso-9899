@@ -8,9 +8,7 @@ extension ISO.`9899`.Stdlib {
 extension ISO.`9899`.Stdlib.Memory {
 
     @inline(always)
-    // swift-linter:disable:next unsafe pointer in public signature
-    // REASON: the pointer is the C function's own argument or result; this target binds ISO C, and the layers above give the safe forms.
-    public static func allocate(
+    @unsafe public static func allocate(
         count: Cardinal
     ) throws(ISO.`9899`.Errno.Require.Error) -> UnsafeMutableRawPointer {
         try unsafe ISO.`9899`.Errno.Require.rawPointer {
@@ -19,9 +17,7 @@ extension ISO.`9899`.Stdlib.Memory {
     }
 
     @inline(always)
-    // swift-linter:disable:next unsafe pointer in public signature
-    // REASON: the pointer is the C function's own argument or result; this target binds ISO C, and the layers above give the safe forms.
-    public static func allocateZeroed(
+    @unsafe public static func allocateZeroed(
         count: Cardinal,
         size: Cardinal
     ) throws(ISO.`9899`.Errno.Require.Error) -> UnsafeMutableRawPointer {
@@ -31,9 +27,7 @@ extension ISO.`9899`.Stdlib.Memory {
     }
 
     @inline(always)
-    // swift-linter:disable:next unsafe pointer in public signature
-    // REASON: the pointer is the C function's own argument or result; this target binds ISO C, and the layers above give the safe forms.
-    public static func reallocate(
+    @unsafe public static func reallocate(
         _ pointer: UnsafeMutableRawPointer?,
         count: Cardinal
     ) throws(ISO.`9899`.Errno.Require.Error) -> UnsafeMutableRawPointer {
@@ -43,9 +37,7 @@ extension ISO.`9899`.Stdlib.Memory {
     }
 
     @inline(always)
-    // swift-linter:disable:next unsafe pointer in public signature
-    // REASON: the pointer is the C function's own argument or result; this target binds ISO C, and the layers above give the safe forms.
-    public static func allocateAligned(
+    @unsafe public static func allocateAligned(
         alignment: Cardinal,
         size: Cardinal
     ) throws(ISO.`9899`.Errno.Require.Error) -> UnsafeMutableRawPointer {
@@ -55,9 +47,7 @@ extension ISO.`9899`.Stdlib.Memory {
     }
 
     @inline(always)
-    // swift-linter:disable:next unsafe pointer in public signature
-    // REASON: the pointer is the C function's own argument or result; this target binds ISO C, and the layers above give the safe forms.
-    public static func deallocate(_ pointer: UnsafeMutableRawPointer?) {
+    @unsafe public static func deallocate(_ pointer: UnsafeMutableRawPointer?) {
         unsafe iso9899_free(pointer)
     }
 }

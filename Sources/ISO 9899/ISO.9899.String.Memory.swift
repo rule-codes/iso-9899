@@ -8,9 +8,7 @@ extension ISO.`9899`.String {
 extension ISO.`9899`.String.Memory {
 
     @inline(always)
-    // swift-linter:disable:next unsafe pointer in public signature
-    // REASON: the pointer is the C function's own argument or result; this target binds ISO C, and the layers above give the safe forms.
-    public static func copy(
+    @unsafe public static func copy(
         to destination: UnsafeMutableRawPointer,
         from source: UnsafeRawPointer,
         count: Cardinal
@@ -19,9 +17,7 @@ extension ISO.`9899`.String.Memory {
     }
 
     @inline(always)
-    // swift-linter:disable:next unsafe pointer in public signature
-    // REASON: the pointer is the C function's own argument or result; this target binds ISO C, and the layers above give the safe forms.
-    public static func move(
+    @unsafe public static func move(
         to destination: UnsafeMutableRawPointer,
         from source: UnsafeRawPointer,
         count: Cardinal
@@ -33,9 +29,7 @@ extension ISO.`9899`.String.Memory {
 extension ISO.`9899`.String.Memory {
 
     @inline(always)
-    // swift-linter:disable:next unsafe pointer in public signature
-    // REASON: the pointer is the C function's own argument or result; this target binds ISO C, and the layers above give the safe forms.
-    public static func compare(
+    @unsafe public static func compare(
         _ lhs: UnsafeRawPointer,
         _ rhs: UnsafeRawPointer,
         count: Cardinal
@@ -47,9 +41,7 @@ extension ISO.`9899`.String.Memory {
 extension ISO.`9899`.String.Memory {
 
     @inline(always)
-    // swift-linter:disable:next unsafe pointer in public signature
-    // REASON: the pointer is the C function's own argument or result; this target binds ISO C, and the layers above give the safe forms.
-    public static func find(
+    @unsafe public static func find(
         in buffer: UnsafeRawPointer,
         byte: UInt8,
         count: Cardinal
@@ -58,9 +50,7 @@ extension ISO.`9899`.String.Memory {
     }
 
     @inline(always)
-    // swift-linter:disable:next unsafe pointer in public signature
-    // REASON: the pointer is the C function's own argument or result; this target binds ISO C, and the layers above give the safe forms.
-    public static func find(
+    @unsafe public static func find(
         in buffer: UnsafeMutableRawPointer,
         byte: UInt8,
         count: Cardinal
@@ -72,9 +62,7 @@ extension ISO.`9899`.String.Memory {
 extension ISO.`9899`.String.Memory {
 
     @inline(always)
-    // swift-linter:disable:next unsafe pointer in public signature
-    // REASON: the pointer is the C function's own argument or result; this target binds ISO C, and the layers above give the safe forms.
-    public static func fill(
+    @unsafe public static func fill(
         _ destination: UnsafeMutableRawPointer,
         with byte: UInt8,
         count: Cardinal
