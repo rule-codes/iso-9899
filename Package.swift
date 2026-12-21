@@ -93,8 +93,8 @@ let package = Package(
             name: "ISO 9899 String",
             dependencies: [
                 .target(name: "ISO 9899"),
-                .product(name: "String", package: "string"),
-                .product(name: "String Standard Library Integration", package: "string"),
+                .product(name: "String", package: "string", condition: .when(traits: ["String"])),
+                .product(name: "String Standard Library Integration", package: "string", condition: .when(traits: ["String"])),
             ]
         ),
 
