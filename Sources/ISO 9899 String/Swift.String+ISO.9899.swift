@@ -28,14 +28,10 @@
         @inlinable
         public init(_ string: Swift::String) {
             let contentLength = string.utf8.count
-            let utf8 = Array(string.utf8) + [0]
-            let buffer = UnsafeMutablePointer<ISO.`9899`.String.Char>.allocate(capacity: utf8.count)
-            utf8.withUnsafeBufferPointer { src in
-                guard let base = src.baseAddress else {
-                    preconditionFailure("The UTF-8 array always contains the NUL terminator, so it is non-empty")
-                }
-                unsafe buffer.update(from: base, count: src.count)
-            }
+            let buffer = UnsafeMutablePointer<ISO.`9899`.String.Char>.allocate(capacity: contentLength + 1)
+            let written = unsafe UnsafeMutableBufferPointer(start: buffer, count: contentLength)
+            _ = unsafe written.initialize(from: string.utf8)
+            unsafe (buffer + contentLength).initialize(to: 0)
             unsafe self.init(allocated: buffer, count: Cardinal(UInt(contentLength)))
         }
     }
@@ -46,18 +42,20 @@
         public func withISO9899View<R: ~Copyable, E: Swift::Error>(
             _ body: (borrowing ISO.`9899`.String.Borrowed) throws(E) -> R
         ) throws(E) -> R {
-            let utf8Array = Array(self.utf8)
-            let count = utf8Array.count
-            let buffer = UnsafeMutablePointer<ISO.`9899`.String.Char>.allocate(capacity: count + 1)
-            defer { unsafe buffer.deallocate() }
-            utf8Array.withUnsafeBufferPointer { src in
-                if let base = src.baseAddress {
-                    unsafe buffer.update(from: base, count: src.count)
+            let count = Cardinal(UInt(utf8.count))
+            var result: R?
+            var failure: E?
+            withCString(encodedAs: UTF8.self) { pointer in
+                let view = unsafe ISO.`9899`.String.Borrowed(pointer, count: count)
+                do throws(E) {
+                    result = .some(try body(view))
+                } catch {
+                    failure = error
                 }
             }
-            unsafe buffer[count] = 0
-            let view = unsafe ISO.`9899`.String.Borrowed(UnsafePointer(buffer), count: Cardinal(UInt(count)))
-            return try body(view)
+            if let failure { throw failure }
+            guard let value = result.take() else { preconditionFailure("withCString runs its body once") }
+            return value
         }
     }
 #endif
