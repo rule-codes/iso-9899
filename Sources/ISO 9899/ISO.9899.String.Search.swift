@@ -99,30 +99,3 @@ extension ISO.`9899`.String.Search {
         Cardinal(UInt(bitPattern: unsafe iso9899_strcspn(string, reject)))
     }
 }
-
-extension ISO.`9899`.String.Search {
-
-    @available(*, deprecated, message: "span(in:accept:) returns a Cardinal; where an Int is needed, convert it with Int(bitPattern:)")
-    @_disfavoredOverload
-    @inline(always)
-    public static func span(
-        in string: UnsafePointer<ISO.`9899`.String.Char>,
-        accept: UnsafePointer<ISO.`9899`.String.Char>
-    ) -> Int {
-        unsafe iso9899_strspn(string, accept)
-    }
-
-    @available(
-        *,
-        deprecated,
-        message: "complementSpan(in:reject:) returns a Cardinal; where an Int is needed, convert it with Int(bitPattern:)"
-    )
-    @_disfavoredOverload
-    @inline(always)
-    public static func complementSpan(
-        in string: UnsafePointer<ISO.`9899`.String.Char>,
-        reject: UnsafePointer<ISO.`9899`.String.Char>
-    ) -> Int {
-        unsafe iso9899_strcspn(string, reject)
-    }
-}

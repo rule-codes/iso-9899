@@ -12,13 +12,3 @@ extension ISO.`9899`.String.Length {
         Cardinal(UInt(bitPattern: unsafe iso9899_strlen(string)))
     }
 }
-
-extension ISO.`9899`.String.Length {
-
-    @available(*, deprecated, message: "strlen(_:) returns a Cardinal; where an Int is needed, convert it with Int(bitPattern:)")
-    @_disfavoredOverload
-    @inline(always)
-    public static func strlen(_ string: UnsafePointer<ISO.`9899`.String.Char>) -> Int {
-        unsafe iso9899_strlen(string)
-    }
-}

@@ -1,6 +1,6 @@
 extension ISO.`9899`.Errno.Require {
 
-    @frozen public enum Error: Swift::Error, Equatable, Hashable, Sendable {
+    @frozen public enum Error: Swift::Error, Equatable, Hashable {
         case code(ISO.`9899`.Errno.Code)
         case unset
     }
