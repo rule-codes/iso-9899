@@ -1,17 +1,63 @@
 # iso-9899
 
-Use this package when you need the C standard library from Swift without Foundation: the math functions, errno, the string and memory functions, and in the hosted library character classes, number parsing and allocation. Start from `` ISO.`9899`.Math `` for math, or from the `c` view on a `Double` or `Float` for the same functions as members. Use `` ISO.`9899`.Errno `` to read and throw errno, and `` ISO.`9899`.String `` to own a null-terminated byte string. For POSIX interfaces beyond the C standard, use iso-9945.
+Use this package when you need the C standard library from Swift without Foundation: the math functions, errno, the string and memory functions, and in the hosted library character classes, number parsing and allocation.
 
-## Laws
+Class: standard.
 
-- Every function calls the platform's C library, so results, accuracy and special values are the platform's. On the platforms tested they follow C Annex F: for example `` ISO.`9899`.Math.pow(_:_:) `` returns 1 for an exponent of zero even when the base is NaN, and the square root of a negative number is NaN.
-- `` ISO.`9899`.Math.round(_:) `` and `Double.C.roundToInt()` round halves away from zero. `` ISO.`9899`.Math.rint(_:) ``, `` ISO.`9899`.Math.nearbyint(_:) `` and `Double.C.roundedToInt()` round in the current rounding mode, which is halves to even by default.
-- The comparison functions are false when either value is NaN, and only `` ISO.`9899`.Math.isunordered(_:_:) `` is true. So `Double.C.isNotEqual(to:)` is false for two NaNs, unlike `!=`.
-- `` ISO.`9899`.Math.FloatingPointClass `` has its own raw values, 0 to 4. They are not the platform's FP_ constants.
-- The `` ISO.`9899`.Errno.Require `` helpers clear errno, run the call, and throw `` ISO.`9899`.Errno.Require.Error.code(_:) `` with the current errno if the result signals failure: a nil pointer, -1, or zero for `` ISO.`9899`.Errno.Require.nonZero(_:) ``. A call that fails without setting errno throws `` ISO.`9899`.Errno.Require.Error.unset ``.
-- `` ISO.`9899`.Errno.capture(_:) `` clears errno before the call, so the code it returns was set by that call or is zero.
-- An `` ISO.`9899`.String `` owns its buffer and frees it with Swift's `deallocate()` when it goes away, so `` ISO.`9899`.String(allocated:count:) `` takes only a buffer from `UnsafeMutablePointer.allocate(capacity:)`, never one from `malloc` or a C API. `` ISO.`9899`.String.take() `` hands the buffer back without freeing it, for `deallocate()`. `` ISO.`9899`.String.count `` does not include the terminator.
-- `` ISO.`9899`.String `` and `` ISO.`9899`.String.Borrowed `` trap, in release builds too, when the byte at `count` is not the terminator.
-- `` ISO.`9899`.String.Comparison.compare(_:_:) `` and `` ISO.`9899`.String.Memory.compare(_:_:count:) `` reduce the C result to less, equal or greater, and `` ISO.`9899`.String.Comparison.equals(_:_:) `` is true only when the string ends exactly where the literal ends.
-- Byte counts and lengths are `Cardinal`, the C `size_t` without its sign. `lrint`, `lround`, `atol` and the rounding members of the `c` view return `CLong`, the C `long`.
-- The product `ISO 9899 String`, which converts between `` ISO.`9899`.String ``, `Swift.String` and the string package's `String`, is compiled only with the trait `String`.
+Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence), from €1,000 a year.
+
+## Install
+
+- `.package(url: "https://github.com/rule-codes/iso-9899", branch: "main")`
+- `.product(name: "ISO 9899", package: "iso-9899")`
+- `.product(name: "ISO 9899 String", package: "iso-9899")`
+
+## Products
+
+- `ISO 9899` (library)
+- `ISO 9899 String` (library)
+
+## Traits
+
+- `String`
+
+## Platforms
+
+- macOS 27
+- iOS 27
+- tvOS 27
+- watchOS 27
+- visionOS 27
+
+## Interface
+
+### ISO_9899
+
+- `Double.C` (struct)
+- `Float.C` (struct)
+- `ISO.9899` (enum)
+- `ISO.9899.Ctype` (enum)
+- `ISO.9899.Errno` (enum)
+- `ISO.9899.Errno.Code` (struct)
+- `ISO.9899.Errno.Require` (enum)
+- `ISO.9899.Errno.Require.Error` (enum)
+- `ISO.9899.Math` (enum)
+- `ISO.9899.Math.Constants` (enum)
+- `ISO.9899.Math.FloatingPointClass` (enum)
+- `ISO.9899.Stdio` (enum)
+- `ISO.9899.Stdio.Stream` (enum)
+- `ISO.9899.Stdlib` (enum)
+- `ISO.9899.Stdlib.Conversion` (enum)
+- `ISO.9899.Stdlib.Environment` (enum)
+- `ISO.9899.Stdlib.Memory` (enum)
+- `ISO.9899.Stdlib.Random` (enum)
+- `ISO.9899.String` (struct)
+- `ISO.9899.String.Borrowed` (typealias)
+- `ISO.9899.String.Char` (typealias)
+- `ISO.9899.String.Comparison` (enum)
+- `ISO.9899.String.Concatenation` (enum)
+- `ISO.9899.String.Copy` (enum)
+- `ISO.9899.String.Length` (enum)
+- `ISO.9899.String.Memory` (enum)
+- `ISO.9899.String.Order` (enum)
+- `ISO.9899.String.Search` (enum)
