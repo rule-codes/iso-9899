@@ -17,9 +17,9 @@ extension `ISO.9899.Errno.Require Tests` {
 
         @Test
         func `failure with errno throws its code`() {
-            #expect(throws: ISO.`9899`.Errno.Require.Error.code(.inval)) {
+            #expect(throws: ISO.`9899`.Errno.Require.Error.code(.dom)) {
                 try ISO.`9899`.Errno.Require.int {
-                    ISO.`9899`.Errno.set(.inval)
+                    ISO.`9899`.Errno.set(.dom)
                     return -1
                 }
             }
