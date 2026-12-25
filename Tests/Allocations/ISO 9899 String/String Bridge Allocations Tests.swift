@@ -14,5 +14,18 @@
                 Benchmark.consume(text.withISO9899View { view in view.count })
             }
         }
+
+        @Test
+        func `A C string taken as a string`() {
+            let text = "a string too long for the small form of Swift"
+            var next: ISO.`9899`.String? = ISO.`9899`.String(text)
+            var last: ISO.`9899`.String? = ISO.`9899`.String(text)
+            // CEILING: the one storage the Swift string holds.
+            Self.record("Swift.String.init(_: ISO.`9899`.String)", expected: 1) {
+                let owned = next.take()
+                next = last.take()
+                if let owned { Benchmark.consume(Swift.String(owned)) }
+            }
+        }
     }
 #endif
