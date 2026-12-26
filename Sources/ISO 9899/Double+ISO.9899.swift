@@ -365,3 +365,6 @@ extension Double.C {
         ISO.`9899`.Math.fma(self.value, y, z)
     }
 }
+
+extension Double.C: Swift.Equatable {}
+extension Double.C: Swift.Hashable {}

@@ -365,3 +365,6 @@ extension Float.C {
         ISO.`9899`.Math.fma(self.value, y, z)
     }
 }
+
+extension Float.C: Swift.Equatable {}
+extension Float.C: Swift.Hashable {}
