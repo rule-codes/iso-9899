@@ -1,6 +1,8 @@
 #if String
     public import ISO_9899
-    public import String
+    #if !os(Windows)
+        public import String
+    #endif
 
     #if os(Windows)
         extension Swift.String {

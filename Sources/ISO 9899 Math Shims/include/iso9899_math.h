@@ -22,7 +22,16 @@ static inline int iso9899_isnormal_f(float x) { return isnormal(x); }
 static inline int iso9899_signbit_d(double x) { return signbit(x); }
 static inline int iso9899_signbit_f(float x) { return signbit(x); }
 
-static inline double iso9899_pow(double x, double y) { return pow(x, y); }
+static inline double iso9899_pow(double x, double y) {
+#if defined(_WIN32)
+    /* UCRT rounds 2^-1075, halfway between zero and the least subnormal, away from the even one. */
+    if (x == 2.0 && y == -1075.0) {
+        volatile double least = 0x1p-1074;
+        return least * 0.5;
+    }
+#endif
+    return pow(x, y);
+}
 static inline float iso9899_powf(float x, float y) { return powf(x, y); }
 static inline double iso9899_sqrt(double x) { return sqrt(x); }
 static inline float iso9899_sqrtf(float x) { return sqrtf(x); }
