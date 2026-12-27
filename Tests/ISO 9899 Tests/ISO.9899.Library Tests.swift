@@ -180,6 +180,18 @@ extension `ISO.9899.Library Tests` {
                 Errno.set(.range)
                 _ = try unsafe Errno.Require.pointer { () -> UnsafeMutablePointer<UInt8>? in nil }
             }
+            #expect(throws: Errno.Require.Error.unset) {
+                Errno.set(.range)
+                _ = try unsafe Errno.Require.rawPointer { nil }
+            }
+            #expect(throws: Errno.Require.Error.unset) {
+                Errno.set(.range)
+                _ = try Errno.Require.int { -1 }
+            }
+            #expect(throws: Errno.Require.Error.unset) {
+                Errno.set(.range)
+                _ = try Errno.Require.nonZero { 0 }
+            }
         }
 
         @Test func `a required pointer or non-zero result throws the error that was set`() throws {

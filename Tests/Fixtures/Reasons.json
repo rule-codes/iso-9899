@@ -1,0 +1,1493 @@
+[
+  {
+    "place": "Sources/ISO 9899 String/Swift.String+ISO.9899.swift Swift.String.withISO9899View unrun",
+    "digest": "70ecc460aba5d23b",
+    "claim": "unreachable",
+    "reason": "withCString calls its closure once, and that closure sets result where body returns and failure where it throws; if let failure { throw failure } leaves before this line, so result.take() always gives a value. The compiler asks for the branch because a closure cannot return a noncopyable value through withCString.",
+    "writer": 10024
+  },
+  {
+    "place": "Sources/ISO 9899 String/Swift.String+ISO.9899.swift init call",
+    "digest": "cba0872e251a9df5-7f7fb367547659ea",
+    "claim": "safe",
+    "reason": "The count is contentLength, string.utf8.count, which is never negative, and the line before, (buffer + contentLength).initialize(to: 0), writes the zero that init(allocated:count:) asks for at that place.",
+    "writer": 10024
+  },
+  {
+    "place": "Sources/ISO 9899 String/Swift.String+ISO.9899.swift init precondition",
+    "digest": "9046679f66f953f5-7f7fb367547659ea",
+    "claim": "safe",
+    "reason": "contentLength is string.utf8.count, the size of bytes that exist in memory: never negative, and one more still fits an Int. let contentLength = string.utf8.count is the line that sets it.",
+    "writer": 10024
+  },
+  {
+    "place": "Sources/ISO 9899 String/Swift.String+ISO.9899.swift init unseen",
+    "digest": "ad11359c6fde388a-7f7fb367547659ea",
+    "claim": "safe",
+    "reason": "initialize(from:) writes at most the elements the buffer has and gives the rest back. The buffer is written with count contentLength, which is string.utf8.count, so it holds every byte of the string handed over.",
+    "writer": 10024
+  },
+  {
+    "place": "Sources/ISO 9899 String/Swift.String+ISO.9899.swift withISO9899View call",
+    "digest": "0929ed1c6badb807-c1ee863867319467",
+    "claim": "safe",
+    "reason": "withCString(encodedAs: UTF8.self) hands over the UTF-8 bytes of this string with a zero after them, and count is utf8.count of the same string, so pointer[count] is that zero.",
+    "writer": 10024
+  },
+  {
+    "place": "Sources/ISO 9899 String/Swift.String+ISO.9899.swift withISO9899View precondition",
+    "digest": "8d46298026055c82-c1ee863867319467",
+    "claim": "safe",
+    "reason": "It is not reached: withCString calls its closure once, and that closure sets result where body returns and failure where it throws. if let failure { throw failure } stands before it, so result holds a value here.",
+    "writer": 10024
+  },
+  {
+    "place": "Sources/ISO 9899 String/Swift.String+ISO.9899.swift withISO9899View unseen",
+    "digest": "973f1bd771a43012-c1ee863867319467",
+    "claim": "safe",
+    "reason": "withCString(encodedAs:) takes every string, the empty one included. It is handed self, the type UTF8.self and a closure that throws nothing.",
+    "writer": 10024
+  },
+  {
+    "place": "Sources/ISO 9899/Double+ISO.9899.swift nan call",
+    "digest": "aa00cbd9adfcfa86-47e04dc09b6b384f",
+    "claim": "safe",
+    "reason": "tag.withCString hands over the text of tag with a zero after it, which is all that the call asks of its pointer.",
+    "writer": 10024
+  },
+  {
+    "place": "Sources/ISO 9899/Double+ISO.9899.swift nan unseen",
+    "digest": "73d92ee06af3f38a-47e04dc09b6b384f",
+    "claim": "safe",
+    "reason": "withCString takes every string, the empty one included. It is handed tag and a closure that only reads the zero-terminated text for as long as the call runs.",
+    "writer": 10024
+  },
+  {
+    "place": "Sources/ISO 9899/Double+ISO.9899.swift remquo call",
+    "digest": "530b594a6cec1d83-a67b6daefbb450a7",
+    "claim": "precondition",
+    "reason": "The condition belongs to this declaration, which is marked @unsafe: quo must address an Int32 that can be written, as Math.remquo asks. C leaves a breach undefined, so there is no exact input at which it stops and an exit test could hold it.",
+    "writer": 10024
+  },
+  {
+    "place": "Sources/ISO 9899/Float+ISO.9899.swift nan call",
+    "digest": "2500e2dbb17d82cb-47e04dc09b6b384f",
+    "claim": "safe",
+    "reason": "tag.withCString hands over the text of tag with a zero after it, which is all that the call asks of its pointer.",
+    "writer": 10024
+  },
+  {
+    "place": "Sources/ISO 9899/Float+ISO.9899.swift nan unseen",
+    "digest": "83b4530b7b2e5957-47e04dc09b6b384f",
+    "claim": "safe",
+    "reason": "withCString takes every string, the empty one included. It is handed tag and a closure that only reads the zero-terminated text for as long as the call runs.",
+    "writer": 10024
+  },
+  {
+    "place": "Sources/ISO 9899/Float+ISO.9899.swift remquo call",
+    "digest": "c5d6054473cfdc82-60c8b4fd7005fd49",
+    "claim": "precondition",
+    "reason": "The condition belongs to this declaration, which is marked @unsafe: quo must address an Int32 that can be written, as Math.remquo asks. C leaves a breach undefined, so there is no exact input at which it stops and an exit test could hold it.",
+    "writer": 10024
+  },
+  {
+    "place": "Sources/ISO 9899/ISO.9899.Ctype.swift isAlpha unseen",
+    "digest": "aeb6bca50e77e758",
+    "claim": "safe",
+    "reason": "isalpha takes every value of an unsigned char and EOF, and character(c) hands over only 0 to 255 or -1.",
+    "writer": 10024
+  },
+  {
+    "place": "Sources/ISO 9899/ISO.9899.Ctype.swift isAlphanumeric unseen",
+    "digest": "4589e48e57a8e183",
+    "claim": "safe",
+    "reason": "isalnum takes every value of an unsigned char and EOF, and character(c) hands over only 0 to 255 or -1.",
+    "writer": 10024
+  },
+  {
+    "place": "Sources/ISO 9899/ISO.9899.Ctype.swift isBlank unseen",
+    "digest": "84fbf6b5f267a004",
+    "claim": "safe",
+    "reason": "isblank takes every value of an unsigned char and EOF, and character(c) hands over only 0 to 255 or -1.",
+    "writer": 10024
+  },
+  {
+    "place": "Sources/ISO 9899/ISO.9899.Ctype.swift isControl unseen",
+    "digest": "7a9a97decfba6000",
+    "claim": "safe",
+    "reason": "iscntrl takes every value of an unsigned char and EOF, and character(c) hands over only 0 to 255 or -1.",
+    "writer": 10024
+  },
+  {
+    "place": "Sources/ISO 9899/ISO.9899.Ctype.swift isDigit unseen",
+    "digest": "6d313d5c343d9099",
+    "claim": "safe",
+    "reason": "isdigit takes every value of an unsigned char and EOF, and character(c) hands over only 0 to 255 or -1.",
+    "writer": 10024
+  },
+  {
+    "place": "Sources/ISO 9899/ISO.9899.Ctype.swift isGraph unseen",
+    "digest": "d4edb65a53a34494",
+    "claim": "safe",
+    "reason": "isgraph takes every value of an unsigned char and EOF, and character(c) hands over only 0 to 255 or -1.",
+    "writer": 10024
+  },
+  {
+    "place": "Sources/ISO 9899/ISO.9899.Ctype.swift isHexDigit unseen",
+    "digest": "46948aa15810fbbc",
+    "claim": "safe",
+    "reason": "isxdigit takes every value of an unsigned char and EOF, and character(c) hands over only 0 to 255 or -1.",
+    "writer": 10024
+  },
+  {
+    "place": "Sources/ISO 9899/ISO.9899.Ctype.swift isLower unseen",
+    "digest": "b17c4e30c25934fa",
+    "claim": "safe",
+    "reason": "islower takes every value of an unsigned char and EOF, and character(c) hands over only 0 to 255 or -1.",
+    "writer": 10024
+  },
+  {
+    "place": "Sources/ISO 9899/ISO.9899.Ctype.swift isPrint unseen",
+    "digest": "d0565adc0af16e61",
+    "claim": "safe",
+    "reason": "isprint takes every value of an unsigned char and EOF, and character(c) hands over only 0 to 255 or -1.",
+    "writer": 10024
+  },
+  {
+    "place": "Sources/ISO 9899/ISO.9899.Ctype.swift isPunctuation unseen",
+    "digest": "17988ee6b0b717e0",
+    "claim": "safe",
+    "reason": "ispunct takes every value of an unsigned char and EOF, and character(c) hands over only 0 to 255 or -1.",
+    "writer": 10024
+  },
+  {
+    "place": "Sources/ISO 9899/ISO.9899.Ctype.swift isSpace unseen",
+    "digest": "7917f7ba22f1cf96",
+    "claim": "safe",
+    "reason": "isspace takes every value of an unsigned char and EOF, and character(c) hands over only 0 to 255 or -1.",
+    "writer": 10024
+  },
+  {
+    "place": "Sources/ISO 9899/ISO.9899.Ctype.swift isUpper unseen",
+    "digest": "33da9cb50e0409d9",
+    "claim": "safe",
+    "reason": "isupper takes every value of an unsigned char and EOF, and character(c) hands over only 0 to 255 or -1.",
+    "writer": 10024
+  },
+  {
+    "place": "Sources/ISO 9899/ISO.9899.Ctype.swift toLower unseen",
+    "digest": "a157db8d4f8c8a57",
+    "claim": "safe",
+    "reason": "tolower takes every value of an unsigned char, and holds(c) lets only 0 to 255 reach it.",
+    "writer": 10024
+  },
+  {
+    "place": "Sources/ISO 9899/ISO.9899.Ctype.swift toUpper unseen",
+    "digest": "7222476c060bdf75",
+    "claim": "safe",
+    "reason": "toupper takes every value of an unsigned char, and holds(c) lets only 0 to 255 reach it.",
+    "writer": 10024
+  },
+  {
+    "place": "Sources/ISO 9899/ISO.9899.Errno.Code.swift assign unseen",
+    "digest": "67e4025e4bb18939-2748572c45a19618",
+    "claim": "safe",
+    "reason": "It writes the errno of this thread, which takes every int; it is handed the raw value of the code.",
+    "writer": 10024
+  },
+  {
+    "place": "Sources/ISO 9899/ISO.9899.Errno.Code.swift unseen",
+    "digest": "0ef60d803e45d774-13750e7a22c2d90b",
+    "claim": "safe",
+    "reason": "It returns the constant EDOM and takes no value.",
+    "writer": 10024
+  },
+  {
+    "place": "Sources/ISO 9899/ISO.9899.Errno.Code.swift unseen",
+    "digest": "5e7012dcad3a6184-13750e7a22c2d90b",
+    "claim": "safe",
+    "reason": "It returns the constant EILSEQ and takes no value.",
+    "writer": 10024
+  },
+  {
+    "place": "Sources/ISO 9899/ISO.9899.Errno.Code.swift unseen",
+    "digest": "becc4dae32496290-13750e7a22c2d90b",
+    "claim": "safe",
+    "reason": "It returns the constant ERANGE and takes no value.",
+    "writer": 10024
+  },
+  {
+    "place": "Sources/ISO 9899/ISO.9899.Errno.swift clear unseen",
+    "digest": "fb7deeb829187fc2",
+    "claim": "safe",
+    "reason": "It writes the errno of this thread, which takes every int; it is handed 0.",
+    "writer": 10024
+  },
+  {
+    "place": "Sources/ISO 9899/ISO.9899.Errno.swift current unseen",
+    "digest": "d623c71b95d6eb60-13750e7a22c2d90b",
+    "claim": "safe",
+    "reason": "It reads the errno of this thread and takes no value.",
+    "writer": 10024
+  },
+  {
+    "place": "Sources/ISO 9899/ISO.9899.Math.AbsoluteValue.swift cbrt unseen",
+    "digest": "098685f836456f91",
+    "claim": "safe",
+    "reason": "cbrt takes every value of x, a NaN and an infinity included. Where C gives it a domain or range error, it reports that in its result, errno or a floating-point flag, never by a trap.",
+    "writer": 10024
+  },
+  {
+    "place": "Sources/ISO 9899/ISO.9899.Math.AbsoluteValue.swift cbrt unseen",
+    "digest": "b8f67929af449f37",
+    "claim": "safe",
+    "reason": "cbrtf takes every value of x, a NaN and an infinity included. Where C gives it a domain or range error, it reports that in its result, errno or a floating-point flag, never by a trap.",
+    "writer": 10024
+  },
+  {
+    "place": "Sources/ISO 9899/ISO.9899.Math.AbsoluteValue.swift fabs unseen",
+    "digest": "02b86250f7383821",
+    "claim": "safe",
+    "reason": "fabs takes every value of x, a NaN and an infinity included. Where C gives it a domain or range error, it reports that in its result, errno or a floating-point flag, never by a trap.",
+    "writer": 10024
+  },
+  {
+    "place": "Sources/ISO 9899/ISO.9899.Math.AbsoluteValue.swift fabs unseen",
+    "digest": "02fd0d1a7984baf1",
+    "claim": "safe",
+    "reason": "fabsf takes every value of x, a NaN and an infinity included. Where C gives it a domain or range error, it reports that in its result, errno or a floating-point flag, never by a trap.",
+    "writer": 10024
+  },
+  {
+    "place": "Sources/ISO 9899/ISO.9899.Math.AbsoluteValue.swift hypot unseen",
+    "digest": "77fe894dd31b60e2",
+    "claim": "safe",
+    "reason": "hypotf takes every value of x, y, a NaN and an infinity included. Where C gives it a domain or range error, it reports that in its result, errno or a floating-point flag, never by a trap.",
+    "writer": 10024
+  },
+  {
+    "place": "Sources/ISO 9899/ISO.9899.Math.AbsoluteValue.swift hypot unseen",
+    "digest": "faba81417e477e68",
+    "claim": "safe",
+    "reason": "hypot takes every value of x, y, a NaN and an infinity included. Where C gives it a domain or range error, it reports that in its result, errno or a floating-point flag, never by a trap.",
+    "writer": 10024
+  },
+  {
+    "place": "Sources/ISO 9899/ISO.9899.Math.Classification.swift isfinite unseen",
+    "digest": "0fc025013f58343f",
+    "claim": "safe",
+    "reason": "isfinite takes every value of x, a NaN and an infinity included, and returns an int.",
+    "writer": 10024
+  },
+  {
+    "place": "Sources/ISO 9899/ISO.9899.Math.Classification.swift isfinite unseen",
+    "digest": "b6feb2e0ea67221b",
+    "claim": "safe",
+    "reason": "isfinite takes every value of x, a NaN and an infinity included, and returns an int.",
+    "writer": 10024
+  },
+  {
+    "place": "Sources/ISO 9899/ISO.9899.Math.Classification.swift isinf unseen",
+    "digest": "7451c0fd78fbff7a",
+    "claim": "safe",
+    "reason": "isinf takes every value of x, a NaN and an infinity included, and returns an int.",
+    "writer": 10024
+  },
+  {
+    "place": "Sources/ISO 9899/ISO.9899.Math.Classification.swift isinf unseen",
+    "digest": "940c18edb65651b4",
+    "claim": "safe",
+    "reason": "isinf takes every value of x, a NaN and an infinity included, and returns an int.",
+    "writer": 10024
+  },
+  {
+    "place": "Sources/ISO 9899/ISO.9899.Math.Classification.swift isnan unseen",
+    "digest": "6605c6e73cfe44b5",
+    "claim": "safe",
+    "reason": "isnan takes every value of x, a NaN and an infinity included, and returns an int.",
+    "writer": 10024
+  },
+  {
+    "place": "Sources/ISO 9899/ISO.9899.Math.Classification.swift isnan unseen",
+    "digest": "bfa5595423d7d571",
+    "claim": "safe",
+    "reason": "isnan takes every value of x, a NaN and an infinity included, and returns an int.",
+    "writer": 10024
+  },
+  {
+    "place": "Sources/ISO 9899/ISO.9899.Math.Classification.swift isnormal unseen",
+    "digest": "919c33af9cf46988",
+    "claim": "safe",
+    "reason": "isnormal takes every value of x, a NaN and an infinity included, and returns an int.",
+    "writer": 10024
+  },
+  {
+    "place": "Sources/ISO 9899/ISO.9899.Math.Classification.swift isnormal unseen",
+    "digest": "9f426fe8dca369c8",
+    "claim": "safe",
+    "reason": "isnormal takes every value of x, a NaN and an infinity included, and returns an int.",
+    "writer": 10024
+  },
+  {
+    "place": "Sources/ISO 9899/ISO.9899.Math.Classification.swift signbit unseen",
+    "digest": "63b01aa13dee3d60",
+    "claim": "safe",
+    "reason": "signbit takes every value of x, a NaN and an infinity included, and returns an int.",
+    "writer": 10024
+  },
+  {
+    "place": "Sources/ISO 9899/ISO.9899.Math.Classification.swift signbit unseen",
+    "digest": "a0ff4cfe37209082",
+    "claim": "safe",
+    "reason": "signbit takes every value of x, a NaN and an infinity included, and returns an int.",
+    "writer": 10024
+  },
+  {
+    "place": "Sources/ISO 9899/ISO.9899.Math.Comparison.swift isgreater unseen",
+    "digest": "e8d2a825f824789b",
+    "claim": "safe",
+    "reason": "isgreater takes every value of x, y, a NaN and an infinity included, and returns an int.",
+    "writer": 10024
+  },
+  {
+    "place": "Sources/ISO 9899/ISO.9899.Math.Comparison.swift isgreater unseen",
+    "digest": "ec5fdfae18ea8851",
+    "claim": "safe",
+    "reason": "isgreater takes every value of x, y, a NaN and an infinity included, and returns an int.",
+    "writer": 10024
+  },
+  {
+    "place": "Sources/ISO 9899/ISO.9899.Math.Comparison.swift isgreaterequal unseen",
+    "digest": "05091ff7b916ee73",
+    "claim": "safe",
+    "reason": "isgreaterequal takes every value of x, y, a NaN and an infinity included, and returns an int.",
+    "writer": 10024
+  },
+  {
+    "place": "Sources/ISO 9899/ISO.9899.Math.Comparison.swift isgreaterequal unseen",
+    "digest": "59138c5b74c6a181",
+    "claim": "safe",
+    "reason": "isgreaterequal takes every value of x, y, a NaN and an infinity included, and returns an int.",
+    "writer": 10024
+  },
+  {
+    "place": "Sources/ISO 9899/ISO.9899.Math.Comparison.swift isless unseen",
+    "digest": "125240b1e99f2db4",
+    "claim": "safe",
+    "reason": "isless takes every value of x, y, a NaN and an infinity included, and returns an int.",
+    "writer": 10024
+  },
+  {
+    "place": "Sources/ISO 9899/ISO.9899.Math.Comparison.swift isless unseen",
+    "digest": "1caa7c569b59e67e",
+    "claim": "safe",
+    "reason": "isless takes every value of x, y, a NaN and an infinity included, and returns an int.",
+    "writer": 10024
+  },
+  {
+    "place": "Sources/ISO 9899/ISO.9899.Math.Comparison.swift islessequal unseen",
+    "digest": "1141fe496778984f",
+    "claim": "safe",
+    "reason": "islessequal takes every value of x, y, a NaN and an infinity included, and returns an int.",
+    "writer": 10024
+  },
+  {
+    "place": "Sources/ISO 9899/ISO.9899.Math.Comparison.swift islessequal unseen",
+    "digest": "c4f0cc5537bf38cd",
+    "claim": "safe",
+    "reason": "islessequal takes every value of x, y, a NaN and an infinity included, and returns an int.",
+    "writer": 10024
+  },
+  {
+    "place": "Sources/ISO 9899/ISO.9899.Math.Comparison.swift islessgreater unseen",
+    "digest": "b90870043c9d95f0",
+    "claim": "safe",
+    "reason": "islessgreater takes every value of x, y, a NaN and an infinity included, and returns an int.",
+    "writer": 10024
+  },
+  {
+    "place": "Sources/ISO 9899/ISO.9899.Math.Comparison.swift islessgreater unseen",
+    "digest": "f5a19b151a16e200",
+    "claim": "safe",
+    "reason": "islessgreater takes every value of x, y, a NaN and an infinity included, and returns an int.",
+    "writer": 10024
+  },
+  {
+    "place": "Sources/ISO 9899/ISO.9899.Math.Comparison.swift isunordered unseen",
+    "digest": "a6e2ac028c39a02c",
+    "claim": "safe",
+    "reason": "isunordered takes every value of x, y, a NaN and an infinity included, and returns an int.",
+    "writer": 10024
+  },
+  {
+    "place": "Sources/ISO 9899/ISO.9899.Math.Comparison.swift isunordered unseen",
+    "digest": "ec7031290ab4ef27",
+    "claim": "safe",
+    "reason": "isunordered takes every value of x, y, a NaN and an infinity included, and returns an int.",
+    "writer": 10024
+  },
+  {
+    "place": "Sources/ISO 9899/ISO.9899.Math.ErrorGamma.swift erf unseen",
+    "digest": "1d5c3a76ae729e3b",
+    "claim": "safe",
+    "reason": "erf takes every value of x, a NaN and an infinity included. Where C gives it a domain or range error, it reports that in its result, errno or a floating-point flag, never by a trap.",
+    "writer": 10024
+  },
+  {
+    "place": "Sources/ISO 9899/ISO.9899.Math.ErrorGamma.swift erf unseen",
+    "digest": "8437a44b85b0f5f2",
+    "claim": "safe",
+    "reason": "erff takes every value of x, a NaN and an infinity included. Where C gives it a domain or range error, it reports that in its result, errno or a floating-point flag, never by a trap.",
+    "writer": 10024
+  },
+  {
+    "place": "Sources/ISO 9899/ISO.9899.Math.ErrorGamma.swift erfc unseen",
+    "digest": "b77ee01a01426548",
+    "claim": "safe",
+    "reason": "erfcf takes every value of x, a NaN and an infinity included. Where C gives it a domain or range error, it reports that in its result, errno or a floating-point flag, never by a trap.",
+    "writer": 10024
+  },
+  {
+    "place": "Sources/ISO 9899/ISO.9899.Math.ErrorGamma.swift erfc unseen",
+    "digest": "fe9fd205930eb5d1",
+    "claim": "safe",
+    "reason": "erfc takes every value of x, a NaN and an infinity included. Where C gives it a domain or range error, it reports that in its result, errno or a floating-point flag, never by a trap.",
+    "writer": 10024
+  },
+  {
+    "place": "Sources/ISO 9899/ISO.9899.Math.ErrorGamma.swift lgamma unseen",
+    "digest": "24e4ccdf76584021",
+    "claim": "safe",
+    "reason": "lgammaf takes every value of x, a NaN and an infinity included. Where C gives it a domain or range error, it reports that in its result, errno or a floating-point flag, never by a trap.",
+    "writer": 10024
+  },
+  {
+    "place": "Sources/ISO 9899/ISO.9899.Math.ErrorGamma.swift lgamma unseen",
+    "digest": "9cc13bd2e2e40df0",
+    "claim": "safe",
+    "reason": "lgamma takes every value of x, a NaN and an infinity included. Where C gives it a domain or range error, it reports that in its result, errno or a floating-point flag, never by a trap.",
+    "writer": 10024
+  },
+  {
+    "place": "Sources/ISO 9899/ISO.9899.Math.ErrorGamma.swift tgamma unseen",
+    "digest": "157a3f63dd8781ef",
+    "claim": "safe",
+    "reason": "tgammaf takes every value of x, a NaN and an infinity included. Where C gives it a domain or range error, it reports that in its result, errno or a floating-point flag, never by a trap.",
+    "writer": 10024
+  },
+  {
+    "place": "Sources/ISO 9899/ISO.9899.Math.ErrorGamma.swift tgamma unseen",
+    "digest": "50a14b0cb7821583",
+    "claim": "safe",
+    "reason": "tgamma takes every value of x, a NaN and an infinity included. Where C gives it a domain or range error, it reports that in its result, errno or a floating-point flag, never by a trap.",
+    "writer": 10024
+  },
+  {
+    "place": "Sources/ISO 9899/ISO.9899.Math.Exponential.swift exp unseen",
+    "digest": "ba448e92998e0a65",
+    "claim": "safe",
+    "reason": "exp takes every value of x, a NaN and an infinity included. Where C gives it a domain or range error, it reports that in its result, errno or a floating-point flag, never by a trap.",
+    "writer": 10024
+  },
+  {
+    "place": "Sources/ISO 9899/ISO.9899.Math.Exponential.swift exp unseen",
+    "digest": "d6e1d7e6c4f6e8cb",
+    "claim": "safe",
+    "reason": "expf takes every value of x, a NaN and an infinity included. Where C gives it a domain or range error, it reports that in its result, errno or a floating-point flag, never by a trap.",
+    "writer": 10024
+  },
+  {
+    "place": "Sources/ISO 9899/ISO.9899.Math.Exponential.swift exp2 unseen",
+    "digest": "78a7c846beb9482d",
+    "claim": "safe",
+    "reason": "exp2f takes every value of x, a NaN and an infinity included. Where C gives it a domain or range error, it reports that in its result, errno or a floating-point flag, never by a trap.",
+    "writer": 10024
+  },
+  {
+    "place": "Sources/ISO 9899/ISO.9899.Math.Exponential.swift exp2 unseen",
+    "digest": "e2c84b4202cb9c0b",
+    "claim": "safe",
+    "reason": "exp2 takes every value of x, a NaN and an infinity included. Where C gives it a domain or range error, it reports that in its result, errno or a floating-point flag, never by a trap.",
+    "writer": 10024
+  },
+  {
+    "place": "Sources/ISO 9899/ISO.9899.Math.Exponential.swift expm1 unseen",
+    "digest": "7e8e003a27ff58e3",
+    "claim": "safe",
+    "reason": "expm1 takes every value of x, a NaN and an infinity included. Where C gives it a domain or range error, it reports that in its result, errno or a floating-point flag, never by a trap.",
+    "writer": 10024
+  },
+  {
+    "place": "Sources/ISO 9899/ISO.9899.Math.Exponential.swift expm1 unseen",
+    "digest": "e7f2a6c338879c7d",
+    "claim": "safe",
+    "reason": "expm1f takes every value of x, a NaN and an infinity included. Where C gives it a domain or range error, it reports that in its result, errno or a floating-point flag, never by a trap.",
+    "writer": 10024
+  },
+  {
+    "place": "Sources/ISO 9899/ISO.9899.Math.Exponential.swift log unseen",
+    "digest": "269f958f2c55ac91",
+    "claim": "safe",
+    "reason": "logf takes every value of x, a NaN and an infinity included. Where C gives it a domain or range error, it reports that in its result, errno or a floating-point flag, never by a trap.",
+    "writer": 10024
+  },
+  {
+    "place": "Sources/ISO 9899/ISO.9899.Math.Exponential.swift log unseen",
+    "digest": "9cc9467c3fc9dc6c",
+    "claim": "safe",
+    "reason": "log takes every value of x, a NaN and an infinity included. Where C gives it a domain or range error, it reports that in its result, errno or a floating-point flag, never by a trap.",
+    "writer": 10024
+  },
+  {
+    "place": "Sources/ISO 9899/ISO.9899.Math.Exponential.swift log10 unseen",
+    "digest": "cd632343f37e9ec5",
+    "claim": "safe",
+    "reason": "log10f takes every value of x, a NaN and an infinity included. Where C gives it a domain or range error, it reports that in its result, errno or a floating-point flag, never by a trap.",
+    "writer": 10024
+  },
+  {
+    "place": "Sources/ISO 9899/ISO.9899.Math.Exponential.swift log10 unseen",
+    "digest": "e74bc8cee421536c",
+    "claim": "safe",
+    "reason": "log10 takes every value of x, a NaN and an infinity included. Where C gives it a domain or range error, it reports that in its result, errno or a floating-point flag, never by a trap.",
+    "writer": 10024
+  },
+  {
+    "place": "Sources/ISO 9899/ISO.9899.Math.Exponential.swift log1p unseen",
+    "digest": "1ed016d7a0c3035d",
+    "claim": "safe",
+    "reason": "log1p takes every value of x, a NaN and an infinity included. Where C gives it a domain or range error, it reports that in its result, errno or a floating-point flag, never by a trap.",
+    "writer": 10024
+  },
+  {
+    "place": "Sources/ISO 9899/ISO.9899.Math.Exponential.swift log1p unseen",
+    "digest": "7b6319a42abadb5b",
+    "claim": "safe",
+    "reason": "log1pf takes every value of x, a NaN and an infinity included. Where C gives it a domain or range error, it reports that in its result, errno or a floating-point flag, never by a trap.",
+    "writer": 10024
+  },
+  {
+    "place": "Sources/ISO 9899/ISO.9899.Math.Exponential.swift log2 unseen",
+    "digest": "0bc25ee0b1e8a3c8",
+    "claim": "safe",
+    "reason": "log2 takes every value of x, a NaN and an infinity included. Where C gives it a domain or range error, it reports that in its result, errno or a floating-point flag, never by a trap.",
+    "writer": 10024
+  },
+  {
+    "place": "Sources/ISO 9899/ISO.9899.Math.Exponential.swift log2 unseen",
+    "digest": "579c5358a8edc518",
+    "claim": "safe",
+    "reason": "log2f takes every value of x, a NaN and an infinity included. Where C gives it a domain or range error, it reports that in its result, errno or a floating-point flag, never by a trap.",
+    "writer": 10024
+  },
+  {
+    "place": "Sources/ISO 9899/ISO.9899.Math.Hyperbolic.swift acosh unseen",
+    "digest": "9eeb3328702924f9",
+    "claim": "safe",
+    "reason": "acoshf takes every value of x, a NaN and an infinity included. Where C gives it a domain or range error, it reports that in its result, errno or a floating-point flag, never by a trap.",
+    "writer": 10024
+  },
+  {
+    "place": "Sources/ISO 9899/ISO.9899.Math.Hyperbolic.swift acosh unseen",
+    "digest": "f7bd20ccb05005f0",
+    "claim": "safe",
+    "reason": "acosh takes every value of x, a NaN and an infinity included. Where C gives it a domain or range error, it reports that in its result, errno or a floating-point flag, never by a trap.",
+    "writer": 10024
+  },
+  {
+    "place": "Sources/ISO 9899/ISO.9899.Math.Hyperbolic.swift asinh unseen",
+    "digest": "76e439b51dba6010",
+    "claim": "safe",
+    "reason": "asinhf takes every value of x, a NaN and an infinity included. Where C gives it a domain or range error, it reports that in its result, errno or a floating-point flag, never by a trap.",
+    "writer": 10024
+  },
+  {
+    "place": "Sources/ISO 9899/ISO.9899.Math.Hyperbolic.swift asinh unseen",
+    "digest": "7ba65e20057fc484",
+    "claim": "safe",
+    "reason": "asinh takes every value of x, a NaN and an infinity included. Where C gives it a domain or range error, it reports that in its result, errno or a floating-point flag, never by a trap.",
+    "writer": 10024
+  },
+  {
+    "place": "Sources/ISO 9899/ISO.9899.Math.Hyperbolic.swift atanh unseen",
+    "digest": "92d558b345013130",
+    "claim": "safe",
+    "reason": "atanhf takes every value of x, a NaN and an infinity included. Where C gives it a domain or range error, it reports that in its result, errno or a floating-point flag, never by a trap.",
+    "writer": 10024
+  },
+  {
+    "place": "Sources/ISO 9899/ISO.9899.Math.Hyperbolic.swift atanh unseen",
+    "digest": "caa5375f492a9a2b",
+    "claim": "safe",
+    "reason": "atanh takes every value of x, a NaN and an infinity included. Where C gives it a domain or range error, it reports that in its result, errno or a floating-point flag, never by a trap.",
+    "writer": 10024
+  },
+  {
+    "place": "Sources/ISO 9899/ISO.9899.Math.Hyperbolic.swift cosh unseen",
+    "digest": "8a355c00688b85e7",
+    "claim": "safe",
+    "reason": "cosh takes every value of x, a NaN and an infinity included. Where C gives it a domain or range error, it reports that in its result, errno or a floating-point flag, never by a trap.",
+    "writer": 10024
+  },
+  {
+    "place": "Sources/ISO 9899/ISO.9899.Math.Hyperbolic.swift cosh unseen",
+    "digest": "b0fdc16584840bd0",
+    "claim": "safe",
+    "reason": "coshf takes every value of x, a NaN and an infinity included. Where C gives it a domain or range error, it reports that in its result, errno or a floating-point flag, never by a trap.",
+    "writer": 10024
+  },
+  {
+    "place": "Sources/ISO 9899/ISO.9899.Math.Hyperbolic.swift sinh unseen",
+    "digest": "6d8e4c56e9e3f2d7",
+    "claim": "safe",
+    "reason": "sinhf takes every value of x, a NaN and an infinity included. Where C gives it a domain or range error, it reports that in its result, errno or a floating-point flag, never by a trap.",
+    "writer": 10024
+  },
+  {
+    "place": "Sources/ISO 9899/ISO.9899.Math.Hyperbolic.swift sinh unseen",
+    "digest": "cfdd68a6048fbdf8",
+    "claim": "safe",
+    "reason": "sinh takes every value of x, a NaN and an infinity included. Where C gives it a domain or range error, it reports that in its result, errno or a floating-point flag, never by a trap.",
+    "writer": 10024
+  },
+  {
+    "place": "Sources/ISO 9899/ISO.9899.Math.Hyperbolic.swift tanh unseen",
+    "digest": "27579a5737b66e87",
+    "claim": "safe",
+    "reason": "tanh takes every value of x, a NaN and an infinity included. Where C gives it a domain or range error, it reports that in its result, errno or a floating-point flag, never by a trap.",
+    "writer": 10024
+  },
+  {
+    "place": "Sources/ISO 9899/ISO.9899.Math.Hyperbolic.swift tanh unseen",
+    "digest": "f37f098fe89accaa",
+    "claim": "safe",
+    "reason": "tanhf takes every value of x, a NaN and an infinity included. Where C gives it a domain or range error, it reports that in its result, errno or a floating-point flag, never by a trap.",
+    "writer": 10024
+  },
+  {
+    "place": "Sources/ISO 9899/ISO.9899.Math.Manipulation.swift copysign unseen",
+    "digest": "447d98f463e9252a",
+    "claim": "safe",
+    "reason": "copysign takes every value of x, y, a NaN and an infinity included. Where C gives it a domain or range error, it reports that in its result, errno or a floating-point flag, never by a trap.",
+    "writer": 10024
+  },
+  {
+    "place": "Sources/ISO 9899/ISO.9899.Math.Manipulation.swift copysign unseen",
+    "digest": "f591f01b422b9fdc",
+    "claim": "safe",
+    "reason": "copysignf takes every value of x, y, a NaN and an infinity included. Where C gives it a domain or range error, it reports that in its result, errno or a floating-point flag, never by a trap.",
+    "writer": 10024
+  },
+  {
+    "place": "Sources/ISO 9899/ISO.9899.Math.Manipulation.swift nan unseen",
+    "digest": "9e706f9d92a42773",
+    "claim": "precondition",
+    "reason": "The condition belongs to this declaration, which is marked @unsafe: tag must address a zero-terminated string. C leaves a breach undefined, so there is no exact input at which it stops and an exit test could hold it.",
+    "writer": 10024
+  },
+  {
+    "place": "Sources/ISO 9899/ISO.9899.Math.Manipulation.swift nanf unseen",
+    "digest": "e03c07c8a6db5429",
+    "claim": "precondition",
+    "reason": "The condition belongs to this declaration, which is marked @unsafe: tag must address a zero-terminated string. C leaves a breach undefined, so there is no exact input at which it stops and an exit test could hold it.",
+    "writer": 10024
+  },
+  {
+    "place": "Sources/ISO 9899/ISO.9899.Math.Manipulation.swift nextafter unseen",
+    "digest": "63125a6f33a3e2db",
+    "claim": "safe",
+    "reason": "nextafterf takes every value of x, y, a NaN and an infinity included. Where C gives it a domain or range error, it reports that in its result, errno or a floating-point flag, never by a trap.",
+    "writer": 10024
+  },
+  {
+    "place": "Sources/ISO 9899/ISO.9899.Math.Manipulation.swift nextafter unseen",
+    "digest": "66836299e5d16aa4",
+    "claim": "safe",
+    "reason": "nextafter takes every value of x, y, a NaN and an infinity included. Where C gives it a domain or range error, it reports that in its result, errno or a floating-point flag, never by a trap.",
+    "writer": 10024
+  },
+  {
+    "place": "Sources/ISO 9899/ISO.9899.Math.Manipulation.swift nexttoward unseen",
+    "digest": "61cc33a2f0dac323",
+    "claim": "safe",
+    "reason": "nexttowardf takes every value of x, y, a NaN and an infinity included. Where C gives it a domain or range error, it reports that in its result, errno or a floating-point flag, never by a trap.",
+    "writer": 10024
+  },
+  {
+    "place": "Sources/ISO 9899/ISO.9899.Math.Manipulation.swift nexttoward unseen",
+    "digest": "e62b037e62a73fe1",
+    "claim": "safe",
+    "reason": "nexttoward takes every value of x, y, a NaN and an infinity included. Where C gives it a domain or range error, it reports that in its result, errno or a floating-point flag, never by a trap.",
+    "writer": 10024
+  },
+  {
+    "place": "Sources/ISO 9899/ISO.9899.Math.MaxMin.swift fdim unseen",
+    "digest": "40c5caf5847d151e",
+    "claim": "safe",
+    "reason": "fdimf takes every value of x, y, a NaN and an infinity included. Where C gives it a domain or range error, it reports that in its result, errno or a floating-point flag, never by a trap.",
+    "writer": 10024
+  },
+  {
+    "place": "Sources/ISO 9899/ISO.9899.Math.MaxMin.swift fdim unseen",
+    "digest": "e8fae2a4f3a1efa1",
+    "claim": "safe",
+    "reason": "fdim takes every value of x, y, a NaN and an infinity included. Where C gives it a domain or range error, it reports that in its result, errno or a floating-point flag, never by a trap.",
+    "writer": 10024
+  },
+  {
+    "place": "Sources/ISO 9899/ISO.9899.Math.MaxMin.swift fma unseen",
+    "digest": "0dd428ed42fddaf2",
+    "claim": "safe",
+    "reason": "fmaf takes every value of x, y, z, a NaN and an infinity included. Where C gives it a domain or range error, it reports that in its result, errno or a floating-point flag, never by a trap.",
+    "writer": 10024
+  },
+  {
+    "place": "Sources/ISO 9899/ISO.9899.Math.MaxMin.swift fma unseen",
+    "digest": "f57fc908d6f711a1",
+    "claim": "safe",
+    "reason": "fma takes every value of x, y, z, a NaN and an infinity included. Where C gives it a domain or range error, it reports that in its result, errno or a floating-point flag, never by a trap.",
+    "writer": 10024
+  },
+  {
+    "place": "Sources/ISO 9899/ISO.9899.Math.MaxMin.swift fmax unseen",
+    "digest": "40d2012c6e6c2ef4",
+    "claim": "safe",
+    "reason": "fmaxf takes every value of x, y, a NaN and an infinity included. Where C gives it a domain or range error, it reports that in its result, errno or a floating-point flag, never by a trap.",
+    "writer": 10024
+  },
+  {
+    "place": "Sources/ISO 9899/ISO.9899.Math.MaxMin.swift fmax unseen",
+    "digest": "a36adafad8c84783",
+    "claim": "safe",
+    "reason": "fmax takes every value of x, y, a NaN and an infinity included. Where C gives it a domain or range error, it reports that in its result, errno or a floating-point flag, never by a trap.",
+    "writer": 10024
+  },
+  {
+    "place": "Sources/ISO 9899/ISO.9899.Math.MaxMin.swift fmin unseen",
+    "digest": "38acc59c04a50d9e",
+    "claim": "safe",
+    "reason": "fminf takes every value of x, y, a NaN and an infinity included. Where C gives it a domain or range error, it reports that in its result, errno or a floating-point flag, never by a trap.",
+    "writer": 10024
+  },
+  {
+    "place": "Sources/ISO 9899/ISO.9899.Math.MaxMin.swift fmin unseen",
+    "digest": "7c28126556600ab2",
+    "claim": "safe",
+    "reason": "fmin takes every value of x, y, a NaN and an infinity included. Where C gives it a domain or range error, it reports that in its result, errno or a floating-point flag, never by a trap.",
+    "writer": 10024
+  },
+  {
+    "place": "Sources/ISO 9899/ISO.9899.Math.Power.swift pow unseen",
+    "digest": "39ab1f0ce45e4023",
+    "claim": "safe",
+    "reason": "powf takes every value of x, y, a NaN and an infinity included. Where C gives it a domain or range error, it reports that in its result, errno or a floating-point flag, never by a trap.",
+    "writer": 10024
+  },
+  {
+    "place": "Sources/ISO 9899/ISO.9899.Math.Power.swift pow unseen",
+    "digest": "e9c05bc7c401fcc1",
+    "claim": "safe",
+    "reason": "pow takes every value of x, y, a NaN and an infinity included. Where C gives it a domain or range error, it reports that in its result, errno or a floating-point flag, never by a trap.",
+    "writer": 10024
+  },
+  {
+    "place": "Sources/ISO 9899/ISO.9899.Math.Power.swift sqrt unseen",
+    "digest": "7c3f1aee96535ff0",
+    "claim": "safe",
+    "reason": "sqrt takes every value of x, a NaN and an infinity included. Where C gives it a domain or range error, it reports that in its result, errno or a floating-point flag, never by a trap.",
+    "writer": 10024
+  },
+  {
+    "place": "Sources/ISO 9899/ISO.9899.Math.Power.swift sqrt unseen",
+    "digest": "d2576a8100ef0876",
+    "claim": "safe",
+    "reason": "sqrtf takes every value of x, a NaN and an infinity included. Where C gives it a domain or range error, it reports that in its result, errno or a floating-point flag, never by a trap.",
+    "writer": 10024
+  },
+  {
+    "place": "Sources/ISO 9899/ISO.9899.Math.Remainder.swift fmod unseen",
+    "digest": "7a349d813f722feb",
+    "claim": "safe",
+    "reason": "fmod takes every value of x, y, a NaN and an infinity included. Where C gives it a domain or range error, it reports that in its result, errno or a floating-point flag, never by a trap.",
+    "writer": 10024
+  },
+  {
+    "place": "Sources/ISO 9899/ISO.9899.Math.Remainder.swift fmod unseen",
+    "digest": "d652fb21bb2c9b33",
+    "claim": "safe",
+    "reason": "fmodf takes every value of x, y, a NaN and an infinity included. Where C gives it a domain or range error, it reports that in its result, errno or a floating-point flag, never by a trap.",
+    "writer": 10024
+  },
+  {
+    "place": "Sources/ISO 9899/ISO.9899.Math.Remainder.swift remainder unseen",
+    "digest": "44186b0133b8d287",
+    "claim": "safe",
+    "reason": "remainder takes every value of x, y, a NaN and an infinity included. Where C gives it a domain or range error, it reports that in its result, errno or a floating-point flag, never by a trap.",
+    "writer": 10024
+  },
+  {
+    "place": "Sources/ISO 9899/ISO.9899.Math.Remainder.swift remainder unseen",
+    "digest": "51801af958d13566",
+    "claim": "safe",
+    "reason": "remainderf takes every value of x, y, a NaN and an infinity included. Where C gives it a domain or range error, it reports that in its result, errno or a floating-point flag, never by a trap.",
+    "writer": 10024
+  },
+  {
+    "place": "Sources/ISO 9899/ISO.9899.Math.Remainder.swift remquo unseen",
+    "digest": "275293f70fe0b79f",
+    "claim": "precondition",
+    "reason": "The condition belongs to this declaration, which is marked @unsafe: quo must address an Int32 that can be written. remquo itself takes every x and y: for a y of 0 it returns a NaN. C leaves a breach undefined, so there is no exact input at which it stops and an exit test could hold it.",
+    "writer": 10024
+  },
+  {
+    "place": "Sources/ISO 9899/ISO.9899.Math.Remainder.swift remquo unseen",
+    "digest": "8d74b00cc7031b80",
+    "claim": "precondition",
+    "reason": "The condition belongs to this declaration, which is marked @unsafe: quo must address an Int32 that can be written. remquof itself takes every x and y: for a y of 0 it returns a NaN. C leaves a breach undefined, so there is no exact input at which it stops and an exit test could hold it.",
+    "writer": 10024
+  },
+  {
+    "place": "Sources/ISO 9899/ISO.9899.Math.Rounding.Additional.swift llrint unseen",
+    "digest": "0034869e9b04d627",
+    "claim": "safe",
+    "reason": "llrintf takes every value of x: for a NaN, an infinity or a number too large for the result it returns an unspecified integer and raises a floating-point flag, not a trap.",
+    "writer": 10024
+  },
+  {
+    "place": "Sources/ISO 9899/ISO.9899.Math.Rounding.Additional.swift llrint unseen",
+    "digest": "d8f63f35eb745afe",
+    "claim": "safe",
+    "reason": "llrint takes every value of x: for a NaN, an infinity or a number too large for the result it returns an unspecified integer and raises a floating-point flag, not a trap.",
+    "writer": 10024
+  },
+  {
+    "place": "Sources/ISO 9899/ISO.9899.Math.Rounding.Additional.swift llround unseen",
+    "digest": "0427bba6975d4d56",
+    "claim": "safe",
+    "reason": "llround takes every value of x: for a NaN, an infinity or a number too large for the result it returns an unspecified integer and raises a floating-point flag, not a trap.",
+    "writer": 10024
+  },
+  {
+    "place": "Sources/ISO 9899/ISO.9899.Math.Rounding.Additional.swift llround unseen",
+    "digest": "f144d6956a43d5c6",
+    "claim": "safe",
+    "reason": "llroundf takes every value of x: for a NaN, an infinity or a number too large for the result it returns an unspecified integer and raises a floating-point flag, not a trap.",
+    "writer": 10024
+  },
+  {
+    "place": "Sources/ISO 9899/ISO.9899.Math.Rounding.Additional.swift lrint unseen",
+    "digest": "0c70ec4d4c7ef7bd",
+    "claim": "safe",
+    "reason": "lrint takes every value of x: for a NaN, an infinity or a number too large for the result it returns an unspecified integer and raises a floating-point flag, not a trap.",
+    "writer": 10024
+  },
+  {
+    "place": "Sources/ISO 9899/ISO.9899.Math.Rounding.Additional.swift lrint unseen",
+    "digest": "397fee2175ea587c",
+    "claim": "safe",
+    "reason": "lrintf takes every value of x: for a NaN, an infinity or a number too large for the result it returns an unspecified integer and raises a floating-point flag, not a trap.",
+    "writer": 10024
+  },
+  {
+    "place": "Sources/ISO 9899/ISO.9899.Math.Rounding.Additional.swift lround unseen",
+    "digest": "398005ad0e9b83f1",
+    "claim": "safe",
+    "reason": "lround takes every value of x: for a NaN, an infinity or a number too large for the result it returns an unspecified integer and raises a floating-point flag, not a trap.",
+    "writer": 10024
+  },
+  {
+    "place": "Sources/ISO 9899/ISO.9899.Math.Rounding.Additional.swift lround unseen",
+    "digest": "c830398dcfdc87da",
+    "claim": "safe",
+    "reason": "lroundf takes every value of x: for a NaN, an infinity or a number too large for the result it returns an unspecified integer and raises a floating-point flag, not a trap.",
+    "writer": 10024
+  },
+  {
+    "place": "Sources/ISO 9899/ISO.9899.Math.Rounding.Additional.swift nearbyint unseen",
+    "digest": "36e21b03a62f0a5d",
+    "claim": "safe",
+    "reason": "nearbyint takes every value of x, a NaN and an infinity included. Where C gives it a domain or range error, it reports that in its result, errno or a floating-point flag, never by a trap.",
+    "writer": 10024
+  },
+  {
+    "place": "Sources/ISO 9899/ISO.9899.Math.Rounding.Additional.swift nearbyint unseen",
+    "digest": "d5300c07f18610d1",
+    "claim": "safe",
+    "reason": "nearbyintf takes every value of x, a NaN and an infinity included. Where C gives it a domain or range error, it reports that in its result, errno or a floating-point flag, never by a trap.",
+    "writer": 10024
+  },
+  {
+    "place": "Sources/ISO 9899/ISO.9899.Math.Rounding.Additional.swift rint unseen",
+    "digest": "15e22c9b35ad3ace",
+    "claim": "safe",
+    "reason": "rint takes every value of x, a NaN and an infinity included. Where C gives it a domain or range error, it reports that in its result, errno or a floating-point flag, never by a trap.",
+    "writer": 10024
+  },
+  {
+    "place": "Sources/ISO 9899/ISO.9899.Math.Rounding.Additional.swift rint unseen",
+    "digest": "33c4eed1f42b59d1",
+    "claim": "safe",
+    "reason": "rintf takes every value of x, a NaN and an infinity included. Where C gives it a domain or range error, it reports that in its result, errno or a floating-point flag, never by a trap.",
+    "writer": 10024
+  },
+  {
+    "place": "Sources/ISO 9899/ISO.9899.Math.Rounding.swift ceil unseen",
+    "digest": "17018d9e5d0ac8c0",
+    "claim": "safe",
+    "reason": "ceilf takes every value of x, a NaN and an infinity included. Where C gives it a domain or range error, it reports that in its result, errno or a floating-point flag, never by a trap.",
+    "writer": 10024
+  },
+  {
+    "place": "Sources/ISO 9899/ISO.9899.Math.Rounding.swift ceil unseen",
+    "digest": "c8f68cc6b7698372",
+    "claim": "safe",
+    "reason": "ceil takes every value of x, a NaN and an infinity included. Where C gives it a domain or range error, it reports that in its result, errno or a floating-point flag, never by a trap.",
+    "writer": 10024
+  },
+  {
+    "place": "Sources/ISO 9899/ISO.9899.Math.Rounding.swift floor unseen",
+    "digest": "68977ef76c78c946",
+    "claim": "safe",
+    "reason": "floorf takes every value of x, a NaN and an infinity included. Where C gives it a domain or range error, it reports that in its result, errno or a floating-point flag, never by a trap.",
+    "writer": 10024
+  },
+  {
+    "place": "Sources/ISO 9899/ISO.9899.Math.Rounding.swift floor unseen",
+    "digest": "aa4b4427d5eec4dc",
+    "claim": "safe",
+    "reason": "floor takes every value of x, a NaN and an infinity included. Where C gives it a domain or range error, it reports that in its result, errno or a floating-point flag, never by a trap.",
+    "writer": 10024
+  },
+  {
+    "place": "Sources/ISO 9899/ISO.9899.Math.Rounding.swift round unseen",
+    "digest": "60526f8d9c7e4b9d",
+    "claim": "safe",
+    "reason": "roundf takes every value of x, a NaN and an infinity included. Where C gives it a domain or range error, it reports that in its result, errno or a floating-point flag, never by a trap.",
+    "writer": 10024
+  },
+  {
+    "place": "Sources/ISO 9899/ISO.9899.Math.Rounding.swift round unseen",
+    "digest": "7512e13180c9b5ba",
+    "claim": "safe",
+    "reason": "round takes every value of x, a NaN and an infinity included. Where C gives it a domain or range error, it reports that in its result, errno or a floating-point flag, never by a trap.",
+    "writer": 10024
+  },
+  {
+    "place": "Sources/ISO 9899/ISO.9899.Math.Rounding.swift trunc unseen",
+    "digest": "14dcb52140a8179f",
+    "claim": "safe",
+    "reason": "trunc takes every value of x, a NaN and an infinity included. Where C gives it a domain or range error, it reports that in its result, errno or a floating-point flag, never by a trap.",
+    "writer": 10024
+  },
+  {
+    "place": "Sources/ISO 9899/ISO.9899.Math.Rounding.swift trunc unseen",
+    "digest": "2bdafed46b34904b",
+    "claim": "safe",
+    "reason": "truncf takes every value of x, a NaN and an infinity included. Where C gives it a domain or range error, it reports that in its result, errno or a floating-point flag, never by a trap.",
+    "writer": 10024
+  },
+  {
+    "place": "Sources/ISO 9899/ISO.9899.Math.Trigonometric.swift acos unseen",
+    "digest": "0ccb6ba1669cb1bb",
+    "claim": "safe",
+    "reason": "acosf takes every value of x, a NaN and an infinity included. Where C gives it a domain or range error, it reports that in its result, errno or a floating-point flag, never by a trap.",
+    "writer": 10024
+  },
+  {
+    "place": "Sources/ISO 9899/ISO.9899.Math.Trigonometric.swift acos unseen",
+    "digest": "6c6bf9e2215f2a33",
+    "claim": "safe",
+    "reason": "acos takes every value of x, a NaN and an infinity included. Where C gives it a domain or range error, it reports that in its result, errno or a floating-point flag, never by a trap.",
+    "writer": 10024
+  },
+  {
+    "place": "Sources/ISO 9899/ISO.9899.Math.Trigonometric.swift asin unseen",
+    "digest": "5b18460a0a9218e7",
+    "claim": "safe",
+    "reason": "asin takes every value of x, a NaN and an infinity included. Where C gives it a domain or range error, it reports that in its result, errno or a floating-point flag, never by a trap.",
+    "writer": 10024
+  },
+  {
+    "place": "Sources/ISO 9899/ISO.9899.Math.Trigonometric.swift asin unseen",
+    "digest": "beb9c8b36ad55df8",
+    "claim": "safe",
+    "reason": "asinf takes every value of x, a NaN and an infinity included. Where C gives it a domain or range error, it reports that in its result, errno or a floating-point flag, never by a trap.",
+    "writer": 10024
+  },
+  {
+    "place": "Sources/ISO 9899/ISO.9899.Math.Trigonometric.swift atan unseen",
+    "digest": "0d0bd494e71a74fc",
+    "claim": "safe",
+    "reason": "atan takes every value of x, a NaN and an infinity included. Where C gives it a domain or range error, it reports that in its result, errno or a floating-point flag, never by a trap.",
+    "writer": 10024
+  },
+  {
+    "place": "Sources/ISO 9899/ISO.9899.Math.Trigonometric.swift atan unseen",
+    "digest": "3bf94e64044d53ae",
+    "claim": "safe",
+    "reason": "atanf takes every value of x, a NaN and an infinity included. Where C gives it a domain or range error, it reports that in its result, errno or a floating-point flag, never by a trap.",
+    "writer": 10024
+  },
+  {
+    "place": "Sources/ISO 9899/ISO.9899.Math.Trigonometric.swift atan2 unseen",
+    "digest": "19daadabe4367bc5",
+    "claim": "safe",
+    "reason": "atan2 takes every value of y, x, a NaN and an infinity included. Where C gives it a domain or range error, it reports that in its result, errno or a floating-point flag, never by a trap.",
+    "writer": 10024
+  },
+  {
+    "place": "Sources/ISO 9899/ISO.9899.Math.Trigonometric.swift atan2 unseen",
+    "digest": "fa2be472e8fc6e8a",
+    "claim": "safe",
+    "reason": "atan2f takes every value of y, x, a NaN and an infinity included. Where C gives it a domain or range error, it reports that in its result, errno or a floating-point flag, never by a trap.",
+    "writer": 10024
+  },
+  {
+    "place": "Sources/ISO 9899/ISO.9899.Math.Trigonometric.swift cos unseen",
+    "digest": "3bc304fec43af9aa",
+    "claim": "safe",
+    "reason": "cosf takes every value of x, a NaN and an infinity included. Where C gives it a domain or range error, it reports that in its result, errno or a floating-point flag, never by a trap.",
+    "writer": 10024
+  },
+  {
+    "place": "Sources/ISO 9899/ISO.9899.Math.Trigonometric.swift cos unseen",
+    "digest": "da206abe70ff0838",
+    "claim": "safe",
+    "reason": "cos takes every value of x, a NaN and an infinity included. Where C gives it a domain or range error, it reports that in its result, errno or a floating-point flag, never by a trap.",
+    "writer": 10024
+  },
+  {
+    "place": "Sources/ISO 9899/ISO.9899.Math.Trigonometric.swift sin unseen",
+    "digest": "46acfc0b2409fde1",
+    "claim": "safe",
+    "reason": "sinf takes every value of x, a NaN and an infinity included. Where C gives it a domain or range error, it reports that in its result, errno or a floating-point flag, never by a trap.",
+    "writer": 10024
+  },
+  {
+    "place": "Sources/ISO 9899/ISO.9899.Math.Trigonometric.swift sin unseen",
+    "digest": "c499d453c6e43161",
+    "claim": "safe",
+    "reason": "sin takes every value of x, a NaN and an infinity included. Where C gives it a domain or range error, it reports that in its result, errno or a floating-point flag, never by a trap.",
+    "writer": 10024
+  },
+  {
+    "place": "Sources/ISO 9899/ISO.9899.Math.Trigonometric.swift tan unseen",
+    "digest": "3bd2efaec0606891",
+    "claim": "safe",
+    "reason": "tanf takes every value of x, a NaN and an infinity included. Where C gives it a domain or range error, it reports that in its result, errno or a floating-point flag, never by a trap.",
+    "writer": 10024
+  },
+  {
+    "place": "Sources/ISO 9899/ISO.9899.Math.Trigonometric.swift tan unseen",
+    "digest": "d442a3f68cb66446",
+    "claim": "safe",
+    "reason": "tan takes every value of x, a NaN and an infinity included. Where C gives it a domain or range error, it reports that in its result, errno or a floating-point flag, never by a trap.",
+    "writer": 10024
+  },
+  {
+    "place": "Sources/ISO 9899/ISO.9899.Stdio.swift put unseen",
+    "digest": "4181189bf5153d8c",
+    "claim": "precondition",
+    "reason": "The condition belongs to this declaration, which is marked @unsafe: string must address a zero-terminated string. A failed write is no trap: fputs returns EOF. C leaves a breach undefined, so there is no exact input at which it stops and an exit test could hold it.",
+    "writer": 10024
+  },
+  {
+    "place": "Sources/ISO 9899/ISO.9899.Stdio.swift put unseen",
+    "digest": "8f11dc9f6224e4e0",
+    "claim": "precondition",
+    "reason": "The condition belongs to this declaration, which is marked @unsafe: string must address a zero-terminated string. A failed write is no trap: fputs returns EOF. C leaves a breach undefined, so there is no exact input at which it stops and an exit test could hold it.",
+    "writer": 10024
+  },
+  {
+    "place": "Sources/ISO 9899/ISO.9899.Stdio.swift put unseen",
+    "digest": "cc7f8a03dc44d629",
+    "claim": "safe",
+    "reason": "It returns the constant EOF and takes no value.",
+    "writer": 10024
+  },
+  {
+    "place": "Sources/ISO 9899/ISO.9899.Stdio.swift put unseen",
+    "digest": "f342b7e36a70ad7d",
+    "claim": "safe",
+    "reason": "It returns the constant EOF and takes no value.",
+    "writer": 10024
+  },
+  {
+    "place": "Sources/ISO 9899/ISO.9899.Stdlib.Conversion.swift parseDouble unseen",
+    "digest": "a9b5462ad45db35f",
+    "claim": "precondition",
+    "reason": "The condition belongs to this declaration, which is marked @unsafe: string must address a zero-terminated string. C leaves a breach undefined, so there is no exact input at which it stops and an exit test could hold it.",
+    "writer": 10024
+  },
+  {
+    "place": "Sources/ISO 9899/ISO.9899.Stdlib.Conversion.swift parseFloat unseen",
+    "digest": "9f2888ec5f38a967",
+    "claim": "precondition",
+    "reason": "The condition belongs to this declaration, which is marked @unsafe: string must address a zero-terminated string. C leaves a breach undefined, so there is no exact input at which it stops and an exit test could hold it.",
+    "writer": 10024
+  },
+  {
+    "place": "Sources/ISO 9899/ISO.9899.Stdlib.Conversion.swift parseLong unseen",
+    "digest": "9a89260dda0d542c",
+    "claim": "precondition",
+    "reason": "The condition belongs to this declaration, which is marked @unsafe: string must address a zero-terminated string. A base that C does not know gives 0. C leaves a breach undefined, so there is no exact input at which it stops and an exit test could hold it.",
+    "writer": 10024
+  },
+  {
+    "place": "Sources/ISO 9899/ISO.9899.Stdlib.Conversion.swift parseLongLong unseen",
+    "digest": "1a5e3c73032a1bcb",
+    "claim": "precondition",
+    "reason": "The condition belongs to this declaration, which is marked @unsafe: string must address a zero-terminated string. A base that C does not know gives 0. C leaves a breach undefined, so there is no exact input at which it stops and an exit test could hold it.",
+    "writer": 10024
+  },
+  {
+    "place": "Sources/ISO 9899/ISO.9899.Stdlib.Conversion.swift parseUnsignedLong unseen",
+    "digest": "bce7e08ab0c3108e",
+    "claim": "precondition",
+    "reason": "The condition belongs to this declaration, which is marked @unsafe: string must address a zero-terminated string. A base that C does not know gives 0. C leaves a breach undefined, so there is no exact input at which it stops and an exit test could hold it.",
+    "writer": 10024
+  },
+  {
+    "place": "Sources/ISO 9899/ISO.9899.Stdlib.Conversion.swift parseUnsignedLongLong unseen",
+    "digest": "5c379c470a29d0cc",
+    "claim": "precondition",
+    "reason": "The condition belongs to this declaration, which is marked @unsafe: string must address a zero-terminated string. A base that C does not know gives 0. C leaves a breach undefined, so there is no exact input at which it stops and an exit test could hold it.",
+    "writer": 10024
+  },
+  {
+    "place": "Sources/ISO 9899/ISO.9899.Stdlib.Conversion.swift toDouble unseen",
+    "digest": "24ee1c20c669ef76",
+    "claim": "precondition",
+    "reason": "The condition belongs to this declaration, which is marked @unsafe: string must address a zero-terminated string. C leaves a breach undefined, so there is no exact input at which it stops and an exit test could hold it.",
+    "writer": 10024
+  },
+  {
+    "place": "Sources/ISO 9899/ISO.9899.Stdlib.Conversion.swift toInt unseen",
+    "digest": "47b4e2bf946b485d",
+    "claim": "precondition",
+    "reason": "The condition belongs to this declaration, which is marked @unsafe: string must address a zero-terminated string. C leaves a breach undefined, so there is no exact input at which it stops and an exit test could hold it.",
+    "writer": 10024
+  },
+  {
+    "place": "Sources/ISO 9899/ISO.9899.Stdlib.Conversion.swift toLong unseen",
+    "digest": "b9021620d00b416c",
+    "claim": "precondition",
+    "reason": "The condition belongs to this declaration, which is marked @unsafe: string must address a zero-terminated string. C leaves a breach undefined, so there is no exact input at which it stops and an exit test could hold it.",
+    "writer": 10024
+  },
+  {
+    "place": "Sources/ISO 9899/ISO.9899.Stdlib.Conversion.swift toLongLong unseen",
+    "digest": "4581102f7a7b32fd",
+    "claim": "precondition",
+    "reason": "The condition belongs to this declaration, which is marked @unsafe: string must address a zero-terminated string. C leaves a breach undefined, so there is no exact input at which it stops and an exit test could hold it.",
+    "writer": 10024
+  },
+  {
+    "place": "Sources/ISO 9899/ISO.9899.Stdlib.Environment.swift get unseen",
+    "digest": "fdf7446e7f40e4ae",
+    "claim": "precondition",
+    "reason": "The condition belongs to this declaration, which is marked @unsafe: name must address a zero-terminated string. C leaves a breach undefined, so there is no exact input at which it stops and an exit test could hold it.",
+    "writer": 10024
+  },
+  {
+    "place": "Sources/ISO 9899/ISO.9899.Stdlib.Exit.swift atexit unseen",
+    "digest": "a379a40b678f8915",
+    "claim": "safe",
+    "reason": "atexit takes every function; it is handed the one the caller gives, which is never nil, and returns a non-zero int when it has no room.",
+    "writer": 10024
+  },
+  {
+    "place": "Sources/ISO 9899/ISO.9899.Stdlib.Memory.swift allocate unseen",
+    "digest": "52991cf1f1cd5cf1-13750e7a22c2d90b",
+    "claim": "safe",
+    "reason": "malloc takes every size: for one it cannot give it returns nil, which Errno.Require.rawPointer turns into an error. It is handed count.",
+    "writer": 10024
+  },
+  {
+    "place": "Sources/ISO 9899/ISO.9899.Stdlib.Memory.swift allocateAligned unseen",
+    "digest": "74e75a51ebfbdfaf-13750e7a22c2d90b",
+    "claim": "safe",
+    "reason": "It takes every alignment and size: for an alignment that is no power of two, or a size it cannot give, it returns nil, which Errno.Require.rawPointer turns into an error.",
+    "writer": 10024
+  },
+  {
+    "place": "Sources/ISO 9899/ISO.9899.Stdlib.Memory.swift allocateZeroed unseen",
+    "digest": "d4d4399ca8f1598b-13750e7a22c2d90b",
+    "claim": "safe",
+    "reason": "calloc takes every count and size: where their product is too large it returns nil, which Errno.Require.rawPointer turns into an error.",
+    "writer": 10024
+  },
+  {
+    "place": "Sources/ISO 9899/ISO.9899.Stdlib.Memory.swift deallocate unseen",
+    "digest": "3ae85a97bf5d317f",
+    "claim": "precondition",
+    "reason": "The condition belongs to this declaration, which is marked @unsafe: pointer must be nil or a block that allocate, allocateZeroed or reallocate gave and that is not freed. C leaves a breach undefined, so there is no exact input at which it stops and an exit test could hold it.",
+    "writer": 10024
+  },
+  {
+    "place": "Sources/ISO 9899/ISO.9899.Stdlib.Memory.swift deallocateAligned unseen",
+    "digest": "64690438cd3b6a94",
+    "claim": "precondition",
+    "reason": "The condition belongs to this declaration, which is marked @unsafe: pointer must be nil or a block that allocateAligned gave and that is not freed. C leaves a breach undefined, so there is no exact input at which it stops and an exit test could hold it.",
+    "writer": 10024
+  },
+  {
+    "place": "Sources/ISO 9899/ISO.9899.Stdlib.Memory.swift reallocate unseen",
+    "digest": "014a69d0d1529f5d-13750e7a22c2d90b",
+    "claim": "precondition",
+    "reason": "The condition belongs to this declaration, which is marked @unsafe: pointer must be nil or a block that allocate, allocateZeroed or reallocate gave and that is not freed. Every count is taken: for one it cannot give it returns nil, and rawPointer throws. C leaves a breach undefined, so there is no exact input at which it stops and an exit test could hold it.",
+    "writer": 10024
+  },
+  {
+    "place": "Sources/ISO 9899/ISO.9899.Stdlib.Random.swift next unseen",
+    "digest": "2997b62ba8f8dbee",
+    "claim": "safe",
+    "reason": "rand takes no value and returns an int.",
+    "writer": 10024
+  },
+  {
+    "place": "Sources/ISO 9899/ISO.9899.Stdlib.Random.swift seed unseen",
+    "digest": "c32b2c4b8b414c0a",
+    "claim": "safe",
+    "reason": "srand takes every unsigned int; it is handed seed.",
+    "writer": 10024
+  },
+  {
+    "place": "Sources/ISO 9899/ISO.9899.String.Comparison+equals.swift equals unseen",
+    "digest": "2eae8a1ac349460d-c1ee863867319467",
+    "claim": "precondition",
+    "reason": "The condition belongs to this declaration, which is marked @unsafe: pointer must address a zero-terminated string. The closure reads it byte by byte and returns at its first zero, so it never reads past it. StaticString.withUTF8Buffer itself takes every literal. C leaves a breach undefined, so there is no exact input at which it stops and an exit test could hold it.",
+    "writer": 10024
+  },
+  {
+    "place": "Sources/ISO 9899/ISO.9899.String.Comparison.swift compare unseen",
+    "digest": "595ca79d54b5a3dd-c1ee863867319467",
+    "claim": "precondition",
+    "reason": "The condition belongs to this declaration, which is marked @unsafe: lhs and rhs must each address a zero-terminated string or count bytes. C leaves a breach undefined, so there is no exact input at which it stops and an exit test could hold it.",
+    "writer": 10024
+  },
+  {
+    "place": "Sources/ISO 9899/ISO.9899.String.Comparison.swift compare unseen",
+    "digest": "edd303485aace2ea-c1ee863867319467",
+    "claim": "precondition",
+    "reason": "The condition belongs to this declaration, which is marked @unsafe: lhs and rhs must each address a zero-terminated string. C leaves a breach undefined, so there is no exact input at which it stops and an exit test could hold it.",
+    "writer": 10024
+  },
+  {
+    "place": "Sources/ISO 9899/ISO.9899.String.Concatenation.swift append unseen",
+    "digest": "b547148edc21ef87-c1ee863867319467",
+    "claim": "precondition",
+    "reason": "The condition belongs to this declaration, which is marked @unsafe: destination must address a zero-terminated string with room after it for count bytes and a zero, and source a zero-terminated string or count bytes. C leaves a breach undefined, so there is no exact input at which it stops and an exit test could hold it.",
+    "writer": 10024
+  },
+  {
+    "place": "Sources/ISO 9899/ISO.9899.String.Concatenation.swift append unseen",
+    "digest": "db820471dc897ae3-c1ee863867319467",
+    "claim": "precondition",
+    "reason": "The condition belongs to this declaration, which is marked @unsafe: destination must address a zero-terminated string with room after it for source and its zero, and source a zero-terminated string. C leaves a breach undefined, so there is no exact input at which it stops and an exit test could hold it.",
+    "writer": 10024
+  },
+  {
+    "place": "Sources/ISO 9899/ISO.9899.String.Copy.swift copy unseen",
+    "digest": "3d20feec12fb7b70-c1ee863867319467",
+    "claim": "precondition",
+    "reason": "The condition belongs to this declaration, which is marked @unsafe: destination must have room for source and its zero, and source must address a zero-terminated string. C leaves a breach undefined, so there is no exact input at which it stops and an exit test could hold it.",
+    "writer": 10024
+  },
+  {
+    "place": "Sources/ISO 9899/ISO.9899.String.Copy.swift copy unseen",
+    "digest": "3d9e21d97a2d6fdc-c1ee863867319467",
+    "claim": "precondition",
+    "reason": "The condition belongs to this declaration, which is marked @unsafe: destination must have room for count bytes, and source must address a zero-terminated string or count bytes. C leaves a breach undefined, so there is no exact input at which it stops and an exit test could hold it.",
+    "writer": 10024
+  },
+  {
+    "place": "Sources/ISO 9899/ISO.9899.String.Length.swift strlen unseen",
+    "digest": "6143b9e7141c71ef-c1ee863867319467",
+    "claim": "precondition",
+    "reason": "The condition belongs to this declaration, which is marked @unsafe: the pointer must address a zero-terminated string. C leaves a breach undefined, so there is no exact input at which it stops and an exit test could hold it.",
+    "writer": 10024
+  },
+  {
+    "place": "Sources/ISO 9899/ISO.9899.String.Memory.swift compare unseen",
+    "digest": "faad3cc809cd04b6-c1ee863867319467",
+    "claim": "precondition",
+    "reason": "The condition belongs to this declaration, which is marked @unsafe: lhs and rhs must each address count bytes. C leaves a breach undefined, so there is no exact input at which it stops and an exit test could hold it.",
+    "writer": 10024
+  },
+  {
+    "place": "Sources/ISO 9899/ISO.9899.String.Memory.swift copy unseen",
+    "digest": "af5b4ca776ff5626-c1ee863867319467",
+    "claim": "precondition",
+    "reason": "The condition belongs to this declaration, which is marked @unsafe: destination and source must each address count bytes, and they must not overlap. C leaves a breach undefined, so there is no exact input at which it stops and an exit test could hold it.",
+    "writer": 10024
+  },
+  {
+    "place": "Sources/ISO 9899/ISO.9899.String.Memory.swift fill unseen",
+    "digest": "192ac619d378a1e2-c1ee863867319467",
+    "claim": "precondition",
+    "reason": "The condition belongs to this declaration, which is marked @unsafe: destination must address count bytes that can be written. C leaves a breach undefined, so there is no exact input at which it stops and an exit test could hold it.",
+    "writer": 10024
+  },
+  {
+    "place": "Sources/ISO 9899/ISO.9899.String.Memory.swift find unseen",
+    "digest": "0da0b0ea660ca791-c1ee863867319467",
+    "claim": "precondition",
+    "reason": "The condition belongs to this declaration, which is marked @unsafe: buffer must address count bytes, or as many as end in the byte. C leaves a breach undefined, so there is no exact input at which it stops and an exit test could hold it.",
+    "writer": 10024
+  },
+  {
+    "place": "Sources/ISO 9899/ISO.9899.String.Memory.swift find unseen",
+    "digest": "a8c867d909f95d04-c1ee863867319467",
+    "claim": "precondition",
+    "reason": "The condition belongs to this declaration, which is marked @unsafe: buffer must address count bytes, or as many as end in the byte. C leaves a breach undefined, so there is no exact input at which it stops and an exit test could hold it.",
+    "writer": 10024
+  },
+  {
+    "place": "Sources/ISO 9899/ISO.9899.String.Memory.swift move unseen",
+    "digest": "19f347dcfb983fe0-c1ee863867319467",
+    "claim": "precondition",
+    "reason": "The condition belongs to this declaration, which is marked @unsafe: destination and source must each address count bytes. C leaves a breach undefined, so there is no exact input at which it stops and an exit test could hold it.",
+    "writer": 10024
+  },
+  {
+    "place": "Sources/ISO 9899/ISO.9899.String.Search.swift anyCharacter unseen",
+    "digest": "101a2d09c829c5f3-c1ee863867319467",
+    "claim": "precondition",
+    "reason": "The condition belongs to this declaration, which is marked @unsafe: string and accept must each address a zero-terminated string. C leaves a breach undefined, so there is no exact input at which it stops and an exit test could hold it.",
+    "writer": 10024
+  },
+  {
+    "place": "Sources/ISO 9899/ISO.9899.String.Search.swift anyCharacter unseen",
+    "digest": "eeb1160d5a81e8e1-c1ee863867319467",
+    "claim": "precondition",
+    "reason": "The condition belongs to this declaration, which is marked @unsafe: string and accept must each address a zero-terminated string. C leaves a breach undefined, so there is no exact input at which it stops and an exit test could hold it.",
+    "writer": 10024
+  },
+  {
+    "place": "Sources/ISO 9899/ISO.9899.String.Search.swift character unseen",
+    "digest": "605e20232ca1a061-c1ee863867319467",
+    "claim": "precondition",
+    "reason": "The condition belongs to this declaration, which is marked @unsafe: string must address a zero-terminated string. C leaves a breach undefined, so there is no exact input at which it stops and an exit test could hold it.",
+    "writer": 10024
+  },
+  {
+    "place": "Sources/ISO 9899/ISO.9899.String.Search.swift character unseen",
+    "digest": "f07a0b3ad54c216c-c1ee863867319467",
+    "claim": "precondition",
+    "reason": "The condition belongs to this declaration, which is marked @unsafe: string must address a zero-terminated string. C leaves a breach undefined, so there is no exact input at which it stops and an exit test could hold it.",
+    "writer": 10024
+  },
+  {
+    "place": "Sources/ISO 9899/ISO.9899.String.Search.swift complementSpan unseen",
+    "digest": "0a58a5ee3ab3144e-c1ee863867319467",
+    "claim": "precondition",
+    "reason": "The condition belongs to this declaration, which is marked @unsafe: string and reject must each address a zero-terminated string. C leaves a breach undefined, so there is no exact input at which it stops and an exit test could hold it.",
+    "writer": 10024
+  },
+  {
+    "place": "Sources/ISO 9899/ISO.9899.String.Search.swift lastCharacter unseen",
+    "digest": "7343ba789e921b2f-c1ee863867319467",
+    "claim": "precondition",
+    "reason": "The condition belongs to this declaration, which is marked @unsafe: string must address a zero-terminated string. C leaves a breach undefined, so there is no exact input at which it stops and an exit test could hold it.",
+    "writer": 10024
+  },
+  {
+    "place": "Sources/ISO 9899/ISO.9899.String.Search.swift lastCharacter unseen",
+    "digest": "9bfa0948a9aea9a8-c1ee863867319467",
+    "claim": "precondition",
+    "reason": "The condition belongs to this declaration, which is marked @unsafe: string must address a zero-terminated string. C leaves a breach undefined, so there is no exact input at which it stops and an exit test could hold it.",
+    "writer": 10024
+  },
+  {
+    "place": "Sources/ISO 9899/ISO.9899.String.Search.swift span unseen",
+    "digest": "9330e8feb05ae2e9-c1ee863867319467",
+    "claim": "precondition",
+    "reason": "The condition belongs to this declaration, which is marked @unsafe: string and accept must each address a zero-terminated string. C leaves a breach undefined, so there is no exact input at which it stops and an exit test could hold it.",
+    "writer": 10024
+  },
+  {
+    "place": "Sources/ISO 9899/ISO.9899.String.Search.swift substring unseen",
+    "digest": "02c9450107e15df6-c1ee863867319467",
+    "claim": "precondition",
+    "reason": "The condition belongs to this declaration, which is marked @unsafe: haystack and needle must each address a zero-terminated string. C leaves a breach undefined, so there is no exact input at which it stops and an exit test could hold it.",
+    "writer": 10024
+  },
+  {
+    "place": "Sources/ISO 9899/ISO.9899.String.Search.swift substring unseen",
+    "digest": "341840c8194d98aa-c1ee863867319467",
+    "claim": "precondition",
+    "reason": "The condition belongs to this declaration, which is marked @unsafe: haystack and needle must each address a zero-terminated string. C leaves a breach undefined, so there is no exact input at which it stops and an exit test could hold it.",
+    "writer": 10024
+  },
+  {
+    "place": "Sources/ISO 9899/ISO.9899.String.swift init arithmetic",
+    "digest": "9b663892357e9e7b-b10bf98ef9c98ab2",
+    "claim": "safe",
+    "reason": "length is bytes.count of a span or the result of iso9899_strlen, as the two public initializers hand it on: the size of bytes that exist in memory, so one more fits an Int.",
+    "writer": 10024
+  },
+  {
+    "place": "Sources/ISO 9899/ISO.9899.String.swift init call",
+    "digest": "d11434f17b57f029-b10bf98ef9c98ab2",
+    "claim": "safe",
+    "reason": "The line before, (buffer + length).initialize(to: terminator), writes the zero that init(allocated:count:) asks for, and length is bytes.count of a span or the result of iso9899_strlen, so it is never negative.",
+    "writer": 10024
+  },
+  {
+    "place": "Sources/ISO 9899/ISO.9899.String.swift init conversion",
+    "digest": "15b59919f5525afe-b10bf98ef9c98ab2",
+    "claim": "safe",
+    "reason": "length is bytes.count of a span or the result of iso9899_strlen, as the two public initializers hand it on, so it is never negative.",
+    "writer": 10024
+  },
+  {
+    "place": "Sources/ISO 9899/ISO.9899.String.swift init precondition",
+    "digest": "5a7c38640667697b-b10bf98ef9c98ab2",
+    "claim": "safe",
+    "reason": "length is bytes.count of a span or the result of iso9899_strlen, as the two public initializers hand it on: never negative, and the size of bytes that exist in memory, so the request with one more is no larger than an Int.",
+    "writer": 10024
+  },
+  {
+    "place": "Sources/ISO 9899/ISO.9899.String.swift init precondition",
+    "digest": "6e6383ab6ef271eb-9877cefdbbd2bc54",
+    "claim": "precondition",
+    "reason": "The condition belongs to this declaration, which is marked @unsafe: count must fit in an Int, as no memory is larger. The exit test 'a count above the largest Int traps' holds the count that reads as -1, with a zero at that place.",
+    "writer": 10024
+  },
+  {
+    "place": "Sources/ISO 9899/ISO.9899.String.swift init precondition",
+    "digest": "a4de28d6cabc6f5c-b10bf98ef9c98ab2",
+    "claim": "safe",
+    "reason": "length is bytes.count of a span or the result of iso9899_strlen, as the two public initializers hand it on, so it is never negative, and the buffer was allocated for length + 1 bytes one line above.",
+    "writer": 10024
+  },
+  {
+    "place": "Sources/ISO 9899/ISO.9899.String.swift init precondition",
+    "digest": "f0fbffbf535e6376-9877cefdbbd2bc54",
+    "claim": "precondition",
+    "reason": "The condition belongs to this declaration, which is marked @unsafe: pointer[count] must be the zero that ends the string. The exit test 'allocated buffer that misses the terminator traps' holds a count one short of it.",
+    "writer": 10024
+  },
+  {
+    "place": "Sources/ISO 9899/ISO.9899.String.swift init unseen",
+    "digest": "5ebb0de200fc8254-7f7fb367547659ea",
+    "claim": "precondition",
+    "reason": "The condition belongs to this declaration, which is marked @unsafe: the pointer must address a zero-terminated string. C leaves a breach undefined, so there is no exact input at which it stops and an exit test could hold it.",
+    "writer": 10024
+  },
+  {
+    "place": "Sources/ISO 9899/ISO.9899.String.swift span precondition",
+    "digest": "418bfbd47329c19e-fd1e75f53def5efb",
+    "claim": "safe",
+    "reason": "count is a let that only init(allocated:count:) writes, after precondition(count >= 0).",
+    "writer": 10024
+  },
+  {
+    "place": "Sources/ISO 9899/ISO.9899.String.swift view call",
+    "digest": "ef169fe3191421eb-fd1e75f53def5efb",
+    "claim": "safe",
+    "reason": "init(allocated:count:) refuses a negative count and a buffer without the zero at count, every other initializer ends in it, and withUnsafeMutablePointer writes that zero again after its closure. Both stored values are let.",
+    "writer": 10024
+  }
+]
