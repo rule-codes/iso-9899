@@ -48,7 +48,7 @@ extension ISO.`9899`.String {
     @inlinable
     @unsafe public init(copying pointer: UnsafePointer<ISO.`9899`.String.Char>) {
         let length = unsafe ISO.`9899`.String.Length.strlen(pointer)
-        let buffer = UnsafeMutablePointer<ISO.`9899`.String.Char>.allocate(capacity: Int(bitPattern: length + .one))
+        let buffer = UnsafeMutablePointer<ISO.`9899`.String.Char>.allocate(capacity: Int(bitPattern: length.add.saturating(.one)))
         _ = unsafe iso9899_strcpy(buffer, pointer)
         unsafe self.init(allocated: buffer, count: length)
     }
