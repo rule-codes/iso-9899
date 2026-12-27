@@ -15,12 +15,4 @@ extension ISO.`9899`.Errno.Code {
         guard let posix = code.posix else { return nil }
         self.init(rawValue: posix)
     }
-
-    @inlinable
-    public init(posix code: Error::Error.Code) {
-        guard let posix = code.posix else {
-            preconditionFailure("Expected POSIX error code, got Windows error")
-        }
-        self.init(rawValue: posix)
-    }
 }

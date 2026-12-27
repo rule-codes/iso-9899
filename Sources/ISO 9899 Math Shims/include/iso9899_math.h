@@ -11,8 +11,6 @@
     #include <math.h>
 #endif
 
-static inline int iso9899_fpclassify_d(double x) { return fpclassify(x); }
-static inline int iso9899_fpclassify_f(float x) { return fpclassify(x); }
 static inline int iso9899_isfinite_d(double x) { return isfinite(x); }
 static inline int iso9899_isfinite_f(float x) { return isfinite(x); }
 static inline int iso9899_isinf_d(double x) { return isinf(x); }

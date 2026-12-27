@@ -13,7 +13,8 @@ extension ISO.`9899`.String.Copy {
         to destination: UnsafeMutablePointer<ISO.`9899`.String.Char>,
         from source: UnsafePointer<ISO.`9899`.String.Char>
     ) -> UnsafeMutablePointer<ISO.`9899`.String.Char> {
-        unsafe iso9899_strcpy(destination, source)
+        _ = unsafe iso9899_strcpy(destination, source)
+        return unsafe destination
     }
 
     @inline(always)
@@ -23,6 +24,7 @@ extension ISO.`9899`.String.Copy {
         from source: UnsafePointer<ISO.`9899`.String.Char>,
         count: Cardinal
     ) -> UnsafeMutablePointer<ISO.`9899`.String.Char> {
-        unsafe iso9899_strncpy(destination, source, Int(bitPattern: count))
+        _ = unsafe iso9899_strncpy(destination, source, Int(bitPattern: count))
+        return unsafe destination
     }
 }

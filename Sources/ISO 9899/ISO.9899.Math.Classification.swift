@@ -17,15 +17,13 @@ extension ISO.`9899`.Math {
 
     @inline(always)
     public static func fpclassify(_ x: Double) -> FloatingPointClass {
-        _ = iso9899_fpclassify_d(x)
-
         return if x.isNaN {
             .nan
         } else if x.isInfinite {
             .infinite
         } else if x == 0 {
             .zero
-        } else if abs(x) < Double.leastNormalMagnitude {
+        } else if x.magnitude < Double.leastNormalMagnitude {
             .subnormal
         } else {
             .normal
@@ -34,15 +32,13 @@ extension ISO.`9899`.Math {
 
     @inline(always)
     public static func fpclassify(_ x: Float) -> FloatingPointClass {
-        _ = iso9899_fpclassify_f(x)
-
         return if x.isNaN {
             .nan
         } else if x.isInfinite {
             .infinite
         } else if x == 0 {
             .zero
-        } else if abs(x) < Float.leastNormalMagnitude {
+        } else if x.magnitude < Float.leastNormalMagnitude {
             .subnormal
         } else {
             .normal

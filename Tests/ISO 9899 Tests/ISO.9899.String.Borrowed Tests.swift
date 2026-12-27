@@ -40,5 +40,15 @@ extension `ISO.9899.String.Borrowed Tests` {
                 _ = string.count
             }
         }
+
+        @Test(.timeLimit(.minutes(1)))
+        func `a count above the largest Int traps`() async {
+            await #expect(processExitsWith: .failure) {
+                let buffer = UnsafeMutablePointer<ISO.`9899`.String.Char>.allocate(capacity: 2)
+                unsafe buffer.initialize(from: [0x00, 0x00], count: 2)
+                let string = unsafe ISO.`9899`.String(allocated: buffer + 1, count: Cardinal(UInt.max))
+                _ = unsafe string.take()
+            }
+        }
     }
 }

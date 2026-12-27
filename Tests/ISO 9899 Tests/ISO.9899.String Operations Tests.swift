@@ -56,7 +56,9 @@ extension `ISO.9899.String Operations Tests` {
                     unsafe Memory.move(to: destination + 1, from: UnsafeRawPointer(destination), count: 3)
                     #expect(unsafe Array(to) == [1, 1, 2, 3])
                     #expect(unsafe Memory.find(in: destination, byte: 2, count: 4) == destination + 2)
-                    #expect(unsafe Memory.find(in: UnsafeRawPointer(destination), byte: 9, count: 4) == nil)
+                    let constant = UnsafeRawPointer(destination)
+                    #expect(unsafe Memory.find(in: constant, byte: 2, count: 4) == constant + 2)
+                    #expect(unsafe Memory.find(in: constant, byte: 9, count: 4) == nil)
                     unsafe Memory.fill(destination, with: 9, count: 2)
                     #expect(unsafe Array(to) == [9, 9, 2, 3])
                 }

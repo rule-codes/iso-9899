@@ -50,4 +50,9 @@ extension ISO.`9899`.Stdlib.Memory {
     @unsafe public static func deallocate(_ pointer: UnsafeMutableRawPointer?) {
         unsafe iso9899_free(pointer)
     }
+
+    @inline(always)
+    @unsafe public static func deallocateAligned(_ pointer: UnsafeMutableRawPointer?) {
+        unsafe iso9899_aligned_free(pointer)
+    }
 }

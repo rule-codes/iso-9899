@@ -190,6 +190,7 @@ extension `ISO.9899.C Tests` {
             #expect(Float(1).c.classification == .normal)
             #expect(Float(0).c.classification == .zero)
             #expect(Float.leastNonzeroMagnitude.c.classification == .subnormal)
+            #expect(Float.nan.c.classification == .nan)
             #expect(Float.infinity.c.classification == .infinite)
             #expect(Float(1).c.isFinite && !Float.infinity.c.isFinite)
             #expect(Float.infinity.c.isInfinite && !Float(1).c.isInfinite)

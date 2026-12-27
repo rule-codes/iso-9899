@@ -106,6 +106,23 @@
         }
     }
 
+    extension `Bridge Tests`.`Swift.String ↔ ISO.9899.String round-trips`.`Edge Case` {
+        private struct Refusal: Swift.Error, Equatable {}
+
+        @Test
+        func `an error thrown on the view reaches the caller`() {
+            #expect(throws: Refusal()) {
+                try "abc".withISO9899View { _ throws(Refusal) -> Int in throw Refusal() }
+            }
+        }
+
+        @Test
+        func `a view of a string with a zero in it is copied whole`() {
+            let count = "a\0b".withISO9899View { view in ISO.`9899`.String(copying: view).count }
+            #expect(count == 3)
+        }
+    }
+
     #if !os(Windows)
         extension `Bridge Tests` {
             @Suite

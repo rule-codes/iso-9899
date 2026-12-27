@@ -36,14 +36,6 @@
         }
 
         @Test
-        func `Errno Code init posix`() {
-            let code = Error.Code.posix(2)
-            Self.record("ISO.`9899`.Errno.Code.init(posix:)", expected: 0) {
-                Benchmark.consume(ISO.`9899`.Errno.Code(posix: code))
-            }
-        }
-
-        @Test
         func `Errno Require pointer`() {
             var value: Int32 = 3
             withUnsafeMutablePointer(to: &value) { pointer in
@@ -187,7 +179,7 @@
             let size = Cardinal(32)
             Self.record("ISO.`9899`.Stdlib.Memory.allocateAligned(alignment:size:)", expected: 1) {
                 do throws(ISO.`9899`.Errno.Require.Error) {
-                    ISO.`9899`.Stdlib.Memory.deallocate(try ISO.`9899`.Stdlib.Memory.allocateAligned(alignment: alignment, size: size))
+                    ISO.`9899`.Stdlib.Memory.deallocateAligned(try ISO.`9899`.Stdlib.Memory.allocateAligned(alignment: alignment, size: size))
                 } catch {}
             }
         }
@@ -206,6 +198,9 @@
         @Test
         func `Stdlib Memory deallocate`() {
             Self.record("ISO.`9899`.Stdlib.Memory.deallocate(_:)", expected: 0) { ISO.`9899`.Stdlib.Memory.deallocate(nil) }
+            Self.record("ISO.`9899`.Stdlib.Memory.deallocateAligned(_:)", expected: 0) {
+                ISO.`9899`.Stdlib.Memory.deallocateAligned(nil)
+            }
         }
     }
 #endif
