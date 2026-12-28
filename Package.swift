@@ -37,6 +37,7 @@ let package = Package(
         ),
         .package(url: "https://github.com/rule-codes/string", branch: "main"),
         .package(url: "https://github.com/rule-codes/cardinal", branch: "main"),
+        .package(url: "https://github.com/rule-codes/random", branch: "main"),
     ],
     targets: [
 
@@ -104,6 +105,7 @@ let package = Package(
                 .target(name: "ISO 9899"),
                 .target(name: "ISO 9899 String"),
                 .product(name: "String", package: "string"),
+                .product(name: "Random", package: "random", condition: .when(traits: ["String"])),
             ]
         ),
 
