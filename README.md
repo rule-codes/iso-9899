@@ -1,10 +1,12 @@
 # iso-9899
 
+An independent implementation of ISO 9899. Not affiliated with, endorsed by or certified by ISO.
+
 Use this package when you need the C standard library from Swift without Foundation: the math functions, errno, the string and memory functions, and in the hosted library character classes, number parsing and allocation.
 
 Class: standard.
 
-Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence), from €1,000 a year.
+Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence), from €2,000 a year.
 
 ## Install
 
