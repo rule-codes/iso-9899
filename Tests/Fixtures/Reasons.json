@@ -8,84 +8,84 @@
   },
   {
     "place": "Sources/ISO 9899 String/Swift.String+ISO.9899.swift init call",
-    "digest": "cba0872e251a9df5-7f7fb367547659ea",
+    "digest": "cba0872e251a9df5-00957e47d0e83e84",
     "claim": "safe",
     "reason": "The count is contentLength, string.utf8.count, which is never negative, and the line before, (buffer + contentLength).initialize(to: 0), writes the zero that init(allocated:count:) asks for at that place.",
     "writer": 10024
   },
   {
     "place": "Sources/ISO 9899 String/Swift.String+ISO.9899.swift init precondition",
-    "digest": "9046679f66f953f5-7f7fb367547659ea",
+    "digest": "9046679f66f953f5-00957e47d0e83e84",
     "claim": "safe",
     "reason": "contentLength is string.utf8.count, the size of bytes that exist in memory: never negative, and one more still fits an Int. let contentLength = string.utf8.count is the line that sets it.",
     "writer": 10024
   },
   {
     "place": "Sources/ISO 9899 String/Swift.String+ISO.9899.swift init unseen",
-    "digest": "ad11359c6fde388a-7f7fb367547659ea",
+    "digest": "ad11359c6fde388a-00957e47d0e83e84",
     "claim": "safe",
     "reason": "initialize(from:) writes at most the elements the buffer has and gives the rest back. The buffer is written with count contentLength, which is string.utf8.count, so it holds every byte of the string handed over.",
     "writer": 10024
   },
   {
     "place": "Sources/ISO 9899 String/Swift.String+ISO.9899.swift withISO9899View call",
-    "digest": "0929ed1c6badb807-c1ee863867319467",
+    "digest": "43d56fef32ef1a55-c1ee863867319467",
     "claim": "safe",
     "reason": "withCString(encodedAs: UTF8.self) hands over the UTF-8 bytes of this string with a zero after them, and count is utf8.count of the same string, so pointer[count] is that zero.",
     "writer": 10024
   },
   {
     "place": "Sources/ISO 9899 String/Swift.String+ISO.9899.swift withISO9899View precondition",
-    "digest": "8d46298026055c82-c1ee863867319467",
+    "digest": "c28536315501a8fb-c1ee863867319467",
     "claim": "safe",
     "reason": "It is not reached: withCString calls its closure once, and that closure sets result where body returns and failure where it throws. if let failure { throw failure } stands before it, so result holds a value here.",
     "writer": 10024
   },
   {
     "place": "Sources/ISO 9899 String/Swift.String+ISO.9899.swift withISO9899View unseen",
-    "digest": "973f1bd771a43012-c1ee863867319467",
+    "digest": "19ec477f7a115c63-c1ee863867319467",
     "claim": "safe",
     "reason": "withCString(encodedAs:) takes every string, the empty one included. It is handed self, the type UTF8.self and a closure that throws nothing.",
     "writer": 10024
   },
   {
     "place": "Sources/ISO 9899/Double+ISO.9899.swift nan call",
-    "digest": "aa00cbd9adfcfa86-47e04dc09b6b384f",
+    "digest": "beacf67d73180d79-0db888279cdbf4fd",
     "claim": "safe",
     "reason": "tag.withCString hands over the text of tag with a zero after it, which is all that the call asks of its pointer.",
     "writer": 10024
   },
   {
     "place": "Sources/ISO 9899/Double+ISO.9899.swift nan unseen",
-    "digest": "73d92ee06af3f38a-47e04dc09b6b384f",
+    "digest": "8aed0ef87f55237d-0db888279cdbf4fd",
     "claim": "safe",
     "reason": "withCString takes every string, the empty one included. It is handed tag and a closure that only reads the zero-terminated text for as long as the call runs.",
     "writer": 10024
   },
   {
     "place": "Sources/ISO 9899/Double+ISO.9899.swift remquo call",
-    "digest": "530b594a6cec1d83-a67b6daefbb450a7",
+    "digest": "87eb3734eecf7e87-509b6bf76c57000d",
     "claim": "precondition",
     "reason": "The condition belongs to this declaration, which is marked @unsafe: quo must address an Int32 that can be written, as Math.remquo asks. C leaves a breach undefined, so there is no exact input at which it stops and an exit test could hold it.",
     "writer": 10024
   },
   {
     "place": "Sources/ISO 9899/Float+ISO.9899.swift nan call",
-    "digest": "2500e2dbb17d82cb-47e04dc09b6b384f",
+    "digest": "922517db3226d700-ca18e6447e7509f1",
     "claim": "safe",
     "reason": "tag.withCString hands over the text of tag with a zero after it, which is all that the call asks of its pointer.",
     "writer": 10024
   },
   {
     "place": "Sources/ISO 9899/Float+ISO.9899.swift nan unseen",
-    "digest": "83b4530b7b2e5957-47e04dc09b6b384f",
+    "digest": "f7d256694cac2c7e-ca18e6447e7509f1",
     "claim": "safe",
     "reason": "withCString takes every string, the empty one included. It is handed tag and a closure that only reads the zero-terminated text for as long as the call runs.",
     "writer": 10024
   },
   {
     "place": "Sources/ISO 9899/Float+ISO.9899.swift remquo call",
-    "digest": "c5d6054473cfdc82-60c8b4fd7005fd49",
+    "digest": "9342d2ea45109843-b4bd4301ad53f453",
     "claim": "precondition",
     "reason": "The condition belongs to this declaration, which is marked @unsafe: quo must address an Int32 that can be written, as Math.remquo asks. C leaves a breach undefined, so there is no exact input at which it stops and an exit test could hold it.",
     "writer": 10024
@@ -190,28 +190,28 @@
   },
   {
     "place": "Sources/ISO 9899/ISO.9899.Errno.Code.swift assign unseen",
-    "digest": "67e4025e4bb18939-2748572c45a19618",
+    "digest": "187498a1eb452c47-2748572c45a19618",
     "claim": "safe",
     "reason": "It writes the errno of this thread, which takes every int; it is handed the raw value of the code.",
     "writer": 10024
   },
   {
     "place": "Sources/ISO 9899/ISO.9899.Errno.Code.swift unseen",
-    "digest": "0ef60d803e45d774-13750e7a22c2d90b",
+    "digest": "eefb2cac736f355e-13750e7a22c2d90b",
     "claim": "safe",
     "reason": "It returns the constant EDOM and takes no value.",
     "writer": 10024
   },
   {
     "place": "Sources/ISO 9899/ISO.9899.Errno.Code.swift unseen",
-    "digest": "5e7012dcad3a6184-13750e7a22c2d90b",
+    "digest": "5a039cdc40b5d735-13750e7a22c2d90b",
     "claim": "safe",
     "reason": "It returns the constant EILSEQ and takes no value.",
     "writer": 10024
   },
   {
     "place": "Sources/ISO 9899/ISO.9899.Errno.Code.swift unseen",
-    "digest": "becc4dae32496290-13750e7a22c2d90b",
+    "digest": "43f0fac6dc8590d7-13750e7a22c2d90b",
     "claim": "safe",
     "reason": "It returns the constant ERANGE and takes no value.",
     "writer": 10024
@@ -225,7 +225,7 @@
   },
   {
     "place": "Sources/ISO 9899/ISO.9899.Errno.swift current unseen",
-    "digest": "d623c71b95d6eb60-13750e7a22c2d90b",
+    "digest": "b018cc02fc979cbb-13750e7a22c2d90b",
     "claim": "safe",
     "reason": "It reads the errno of this thread and takes no value.",
     "writer": 10024
@@ -393,42 +393,42 @@
   },
   {
     "place": "Sources/ISO 9899/ISO.9899.Stdlib.Memory.swift allocate unseen",
-    "digest": "52991cf1f1cd5cf1-13750e7a22c2d90b",
+    "digest": "0555675ac22d8b7f-13750e7a22c2d90b",
     "claim": "safe",
     "reason": "malloc takes every size: for one it cannot give it returns nil, which Errno.Require.rawPointer turns into an error. It is handed count.",
     "writer": 10024
   },
   {
     "place": "Sources/ISO 9899/ISO.9899.Stdlib.Memory.swift allocateAligned unseen",
-    "digest": "74e75a51ebfbdfaf-13750e7a22c2d90b",
+    "digest": "e86535b559b962ae-13750e7a22c2d90b",
     "claim": "safe",
     "reason": "It takes every alignment and size: for an alignment that is no power of two, or a size it cannot give, it returns nil, which Errno.Require.rawPointer turns into an error.",
     "writer": 10024
   },
   {
     "place": "Sources/ISO 9899/ISO.9899.Stdlib.Memory.swift allocateZeroed unseen",
-    "digest": "d4d4399ca8f1598b-13750e7a22c2d90b",
+    "digest": "33805b94610da19c-13750e7a22c2d90b",
     "claim": "safe",
     "reason": "calloc takes every count and size: where their product is too large it returns nil, which Errno.Require.rawPointer turns into an error.",
     "writer": 10024
   },
   {
     "place": "Sources/ISO 9899/ISO.9899.Stdlib.Memory.swift deallocate unseen",
-    "digest": "3ae85a97bf5d317f",
+    "digest": "e23508f14dd14551",
     "claim": "precondition",
     "reason": "The condition belongs to this declaration, which is marked @unsafe: pointer must be nil or a block that allocate, allocateZeroed or reallocate gave and that is not freed. C leaves a breach undefined, so there is no exact input at which it stops and an exit test could hold it.",
     "writer": 10024
   },
   {
     "place": "Sources/ISO 9899/ISO.9899.Stdlib.Memory.swift deallocateAligned unseen",
-    "digest": "64690438cd3b6a94",
+    "digest": "ce1e8f329f6519a3",
     "claim": "precondition",
     "reason": "The condition belongs to this declaration, which is marked @unsafe: pointer must be nil or a block that allocateAligned gave and that is not freed. C leaves a breach undefined, so there is no exact input at which it stops and an exit test could hold it.",
     "writer": 10024
   },
   {
     "place": "Sources/ISO 9899/ISO.9899.Stdlib.Memory.swift reallocate unseen",
-    "digest": "014a69d0d1529f5d-13750e7a22c2d90b",
+    "digest": "8eadfb08eaf92aa8-13750e7a22c2d90b",
     "claim": "precondition",
     "reason": "The condition belongs to this declaration, which is marked @unsafe: pointer must be nil or a block that allocate, allocateZeroed or reallocate gave and that is not freed. Every count is taken: for one it cannot give it returns nil, and rawPointer throws. C leaves a breach undefined, so there is no exact input at which it stops and an exit test could hold it.",
     "writer": 10024
@@ -505,42 +505,42 @@
   },
   {
     "place": "Sources/ISO 9899/ISO.9899.String.Memory.swift compare unseen",
-    "digest": "faad3cc809cd04b6-c1ee863867319467",
+    "digest": "ee661bd82976ac9a-c1ee863867319467",
     "claim": "precondition",
     "reason": "The condition belongs to this declaration, which is marked @unsafe: lhs and rhs must each address count bytes. C leaves a breach undefined, so there is no exact input at which it stops and an exit test could hold it.",
     "writer": 10024
   },
   {
     "place": "Sources/ISO 9899/ISO.9899.String.Memory.swift copy unseen",
-    "digest": "af5b4ca776ff5626-c1ee863867319467",
+    "digest": "a894b5a5467bfe52-c1ee863867319467",
     "claim": "precondition",
     "reason": "The condition belongs to this declaration, which is marked @unsafe: destination and source must each address count bytes, and they must not overlap. C leaves a breach undefined, so there is no exact input at which it stops and an exit test could hold it.",
     "writer": 10024
   },
   {
     "place": "Sources/ISO 9899/ISO.9899.String.Memory.swift fill unseen",
-    "digest": "192ac619d378a1e2-c1ee863867319467",
+    "digest": "7096441908337c9e-c1ee863867319467",
     "claim": "precondition",
     "reason": "The condition belongs to this declaration, which is marked @unsafe: destination must address count bytes that can be written. C leaves a breach undefined, so there is no exact input at which it stops and an exit test could hold it.",
     "writer": 10024
   },
   {
     "place": "Sources/ISO 9899/ISO.9899.String.Memory.swift find unseen",
-    "digest": "0da0b0ea660ca791-c1ee863867319467",
+    "digest": "abe8e3fbb10c6bc2-c1ee863867319467",
     "claim": "precondition",
     "reason": "The condition belongs to this declaration, which is marked @unsafe: buffer must address count bytes, or as many as end in the byte. C leaves a breach undefined, so there is no exact input at which it stops and an exit test could hold it.",
     "writer": 10024
   },
   {
     "place": "Sources/ISO 9899/ISO.9899.String.Memory.swift find unseen",
-    "digest": "a8c867d909f95d04-c1ee863867319467",
+    "digest": "8d39a479305e9fd9-c1ee863867319467",
     "claim": "precondition",
     "reason": "The condition belongs to this declaration, which is marked @unsafe: buffer must address count bytes, or as many as end in the byte. C leaves a breach undefined, so there is no exact input at which it stops and an exit test could hold it.",
     "writer": 10024
   },
   {
     "place": "Sources/ISO 9899/ISO.9899.String.Memory.swift move unseen",
-    "digest": "19f347dcfb983fe0-c1ee863867319467",
+    "digest": "62d6e8e74f767576-c1ee863867319467",
     "claim": "precondition",
     "reason": "The condition belongs to this declaration, which is marked @unsafe: destination and source must each address count bytes. C leaves a breach undefined, so there is no exact input at which it stops and an exit test could hold it.",
     "writer": 10024
@@ -617,70 +617,70 @@
   },
   {
     "place": "Sources/ISO 9899/ISO.9899.String.swift init arithmetic",
-    "digest": "9b663892357e9e7b-b10bf98ef9c98ab2",
+    "digest": "9b663892357e9e7b-3c288b0990799130",
     "claim": "safe",
     "reason": "length is bytes.count of a span or the result of iso9899_strlen, as the two public initializers hand it on: the size of bytes that exist in memory, so one more fits an Int.",
     "writer": 10024
   },
   {
     "place": "Sources/ISO 9899/ISO.9899.String.swift init call",
-    "digest": "d11434f17b57f029-b10bf98ef9c98ab2",
+    "digest": "d11434f17b57f029-3c288b0990799130",
     "claim": "safe",
     "reason": "The line before, (buffer + length).initialize(to: terminator), writes the zero that init(allocated:count:) asks for, and length is bytes.count of a span or the result of iso9899_strlen, so it is never negative.",
     "writer": 10024
   },
   {
     "place": "Sources/ISO 9899/ISO.9899.String.swift init conversion",
-    "digest": "15b59919f5525afe-b10bf98ef9c98ab2",
+    "digest": "15b59919f5525afe-3c288b0990799130",
     "claim": "safe",
     "reason": "length is bytes.count of a span or the result of iso9899_strlen, as the two public initializers hand it on, so it is never negative.",
     "writer": 10024
   },
   {
     "place": "Sources/ISO 9899/ISO.9899.String.swift init precondition",
-    "digest": "5a7c38640667697b-b10bf98ef9c98ab2",
+    "digest": "5a7c38640667697b-3c288b0990799130",
     "claim": "safe",
     "reason": "length is bytes.count of a span or the result of iso9899_strlen, as the two public initializers hand it on: never negative, and the size of bytes that exist in memory, so the request with one more is no larger than an Int.",
     "writer": 10024
   },
   {
     "place": "Sources/ISO 9899/ISO.9899.String.swift init precondition",
-    "digest": "6e6383ab6ef271eb-9877cefdbbd2bc54",
+    "digest": "6e6383ab6ef271eb-87485ef2bd3ce12a",
     "claim": "precondition",
     "reason": "The condition belongs to this declaration, which is marked @unsafe: count must fit in an Int, as no memory is larger. The exit test 'a count above the largest Int traps' holds the count that reads as -1, with a zero at that place.",
     "writer": 10024
   },
   {
     "place": "Sources/ISO 9899/ISO.9899.String.swift init precondition",
-    "digest": "a4de28d6cabc6f5c-b10bf98ef9c98ab2",
+    "digest": "a4de28d6cabc6f5c-3c288b0990799130",
     "claim": "safe",
     "reason": "length is bytes.count of a span or the result of iso9899_strlen, as the two public initializers hand it on, so it is never negative, and the buffer was allocated for length + 1 bytes one line above.",
     "writer": 10024
   },
   {
     "place": "Sources/ISO 9899/ISO.9899.String.swift init precondition",
-    "digest": "f0fbffbf535e6376-9877cefdbbd2bc54",
+    "digest": "f0fbffbf535e6376-87485ef2bd3ce12a",
     "claim": "precondition",
     "reason": "The condition belongs to this declaration, which is marked @unsafe: pointer[count] must be the zero that ends the string. The exit test 'allocated buffer that misses the terminator traps' holds a count one short of it.",
     "writer": 10024
   },
   {
     "place": "Sources/ISO 9899/ISO.9899.String.swift init unseen",
-    "digest": "5ebb0de200fc8254-7f7fb367547659ea",
+    "digest": "5ebb0de200fc8254-00957e47d0e83e84",
     "claim": "precondition",
     "reason": "The condition belongs to this declaration, which is marked @unsafe: the pointer must address a zero-terminated string. C leaves a breach undefined, so there is no exact input at which it stops and an exit test could hold it.",
     "writer": 10024
   },
   {
     "place": "Sources/ISO 9899/ISO.9899.String.swift span precondition",
-    "digest": "418bfbd47329c19e-fd1e75f53def5efb",
+    "digest": "418bfbd47329c19e-2455eaa1020d87e1",
     "claim": "safe",
     "reason": "count is a let that only init(allocated:count:) writes, after precondition(count >= 0).",
     "writer": 10024
   },
   {
     "place": "Sources/ISO 9899/ISO.9899.String.swift view call",
-    "digest": "ef169fe3191421eb-fd1e75f53def5efb",
+    "digest": "ef169fe3191421eb-2455eaa1020d87e1",
     "claim": "safe",
     "reason": "init(allocated:count:) refuses a negative count and a buffer without the zero at count, every other initializer ends in it, and withUnsafeMutablePointer writes that zero again after its closure. Both stored values are let.",
     "writer": 10024
