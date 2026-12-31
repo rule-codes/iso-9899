@@ -26,7 +26,7 @@ let package = Package(
         .trait(name: "String", description: "String integration: the target ISO 9899 String")
     ],
     dependencies: [
-        .package(url: "https://github.com/rule-codes/iso", branch: "main"),
+        .package(url: "https://github.com/rule-codes/iso-publications", branch: "main"),
         .package(
             url: "https://github.com/rule-codes/error",
             branch: "main"
@@ -76,7 +76,7 @@ let package = Package(
         .target(
             name: "ISO 9899",
             dependencies: [
-                .product(name: "ISO", package: "iso"),
+                .product(name: "ISO", package: "iso-publications"),
                 .target(name: "ISO 9899 Math Shims"),
                 .target(name: "ISO 9899 Errno Shims"),
                 .target(name: "ISO 9899 String Shims"),
