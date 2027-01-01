@@ -1,3 +1,4 @@
+import Standard_Library_Extensions_Test_Support
 import Testing
 
 @testable import ISO_9899
@@ -21,7 +22,7 @@ extension `ISO.9899.String.Borrowed Tests` {
             #expect(view.count == 2)
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test(.hang)
         func `count that misses the terminator traps`() async {
             await #expect(processExitsWith: .failure) {
                 let buffer = UnsafeMutablePointer<ISO.`9899`.String.Char>.allocate(capacity: 3)
@@ -31,7 +32,7 @@ extension `ISO.9899.String.Borrowed Tests` {
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test(.hang)
         func `allocated buffer that misses the terminator traps`() async {
             await #expect(processExitsWith: .failure) {
                 let buffer = UnsafeMutablePointer<ISO.`9899`.String.Char>.allocate(capacity: 3)
@@ -41,7 +42,7 @@ extension `ISO.9899.String.Borrowed Tests` {
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test(.hang)
         func `a count above the largest Int traps`() async {
             await #expect(processExitsWith: .failure) {
                 let buffer = UnsafeMutablePointer<ISO.`9899`.String.Char>.allocate(capacity: 2)

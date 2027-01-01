@@ -1,3 +1,4 @@
+import Standard_Library_Extensions_Test_Support
 import Testing
 
 @testable import ISO_9899
@@ -23,7 +24,7 @@ extension `ISO.9899.Stdlib.Exit Tests` {
             #expect(ISO.`9899`.Stdlib.atexit({}) == 0)
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test(.hang)
         func `a registered handler runs when the process exits`() async throws {
             let result = await #expect(processExitsWith: .success, observing: [\.standardOutputContent]) {
                 _ = ISO.`9899`.Stdlib.atexit {
